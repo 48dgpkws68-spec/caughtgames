@@ -310,3 +310,11 @@
 - Geen RTP-wijziging (geen engine aangeraakt, uitbetaalregels van auto ongewijzigd). Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: auto-cash SKYLINE/PASS IT e2e; e.repeat in de andere games; codecheck goose volgende nacht.
 - Voor Nick: niets
+
+## 2026-11-29
+- Gevonden: rooktest basislijn 81 ok, 0 fouten, screenshots (ook 360px) netjes. Codecheck GOOSE 63: engine (weging per worp, ei-tabel telt op tot 1, startregel 6+3/5+4, bounce op 63, cap), seed/throw/egg-draws, inzet-afronding, dubbelklik op CASH OUT (busy tot na de reset) en testhook (geen verborgen uitkomst) kloppen. Wel: (1) een ingehouden 1 of 2 gooide vanzelf door en zette na een verloren ronde meteen een nieuw spel in; (2) saldo niet op hele centen; (3) het ei kraakte alleen met Space/Enter zolang de focus op het ei stond (na een klik naast het ei deed Space niets tot de 3,5 s om waren); (4) bij een max win vóór vak 63 stond er "SQUARE 63 REACHED". Backlog e.repeat: FREEZE, PASS IT, SKYLINE en WOBBLE hadden dezelfde ingehouden-toets-fout (ingehouden Space zette in en bevroor/cashte direct weer).
+- Gedaan: GOOSE 63 negeert herhaalde toetsen (1, 2, Space, Enter); Space of Enter kraakt het ei waar de focus ook staat; saldo in hele centen (afronden van het saldo, niet van de uitbetaling: geen RTP-effect); statusregel "MAX WIN ON SQUARE n" als de cap de ronde eindigt. Headless bewezen (zonder 3D, 25 rondes met inzet 3,33): ingehouden 1 op een vers bord doet niets (saldo 1000), verse 1 zet in (996,67), 3 eieren gekraakt met Space/Enter met focus op de pagina, 0 saldo's buiten hele centen, 0 starts door ingehouden toetsen. Hiermee is ook het backlogpunt "ei kraken met Space/Enter e2e" afgedaan.
+- Gedaan: FREEZE, PASS IT, SKYLINE (Space/Enter) en WOBBLE (1, 2, Space, Enter) negeren herhaalde toetsen; pijltjes in WOBBLE en springen in SKYLINE herhalen nog wel. Headless bewezen in alle vier: 20x ingehouden toets laat het saldo op 1.000,00, een verse toets zet in (990,00).
+- Geen RTP-wijziging (geen engine aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
+- Idee voor later: e.repeat in LAST REEL/SQUISH/SONAR 3D; held-key-test vast in check.sh; codecheck freeze volgende nacht.
+- Voor Nick: niets

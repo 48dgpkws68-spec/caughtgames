@@ -9,7 +9,6 @@
 - check.sh: index DOM-dump faalt soms onder hoge load ("geen DOM-dump", los 40 s en ok): tweede poging of ruimere waakhond.
 - check.sh: tabwissel-test (verbergen/tonen 5x, daarna nog 1 renderloop per frame) voor SNEAK en een speelgoedgame; 13 nov alleen los gemeten op de nieuwe SNEAK.
 - Renderloop in passit/skyline/freeze/sonar (eigen loops in de html) nalopen op dezelfde verdubbeling bij tabwissel.
-- GOOSE 63: ei kraken met Space/Enter (14 nov) end-to-end testen; headless komt een worp niet voorbij de dobbelanimatie (virtuele tijd), dus testhook of echte-tijd-run nodig.
 - check.sh: mobiele how-to-screenshot van GOOSE 63 op 360px toont een lege startknop; dat is een artefact van virtuele tijd (DOM en echte-tijd-screenshot tonen LET'S GO). Eventueel 360px-screenshots in echte tijd nemen.
 - check.sh: auto-cash-test SKYLINE/PASS IT (rAF via setTimeout met af en toe 6 s gat, auto 1.5: elke winst exact 1.50 of de vangwaarde). Harness stond 18 nov in de scratchpad; virtuele tijd gaf grillig weinig rondes, dus echte tijd of meer budget nodig.
 - WOBBLE: blokken kiezen met het toetsenbord (nu alleen 1/2 voor veiligste/boldste); bv. pijlen door de pakbare blokken.
@@ -24,11 +23,13 @@
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
 - index rekenlab op mobiel: canvas (1200 breed) schaalt naar ~330px, aslabels worden dan ~6px; grotere fontmaat of minder labels onder 600px.
 - Andere pagina's met sliders (peek/sonar/games) nalopen op aria-valuetext (index en battles 25 nov gedaan).
-- Saldo in hele centen in de andere games nalopen (PEEK! 26 nov, SONAR 27 nov en SNEAK 28 nov gedaan).
+- Saldo in hele centen in de andere games nalopen (PEEK! 26 nov, SONAR 27 nov, SNEAK 28 nov en GOOSE 29 nov gedaan).
 - PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - SONAR: pijltjes links/rechts op het bord door de replay laten stappen na een duik (nu alleen de knoppen ◀ ▶).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
-- Andere games nalopen op ingehouden toetsen (e.repeat) die na een ronde vanzelf opnieuw inzetten (SONAR 27 nov, SNEAK 28 nov gedaan).
+- Ingehouden toetsen (e.repeat): SONAR, SNEAK, GOOSE, FREEZE, PASS IT, SKYLINE en WOBBLE gedaan (29 nov). LAST REEL, SQUISH JAR en SONAR 3D nog nalopen; bij LAST REEL kan ingehouden Space bewust doorspinnen zijn.
 - FREEZE/SKYLINE/PASS IT: auto-veld bij bevestigen normaliseren (onder 1.01 terug naar 0, max = max win), zoals PEEK!.
+- GOOSE 63: focus na het ei terugzetten op de knop waar de toetsenbordspeler stond (nu valt de focus op de pagina).
+- Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.

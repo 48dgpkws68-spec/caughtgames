@@ -172,7 +172,7 @@ function fairUI(){ $('fairHash').textContent=' · '+F.hash.slice(0,10)+'…'; $(
 
 /* ---------- flow ---------- */
 function newRound(){ phase='idle'; pos=0; mult=1; charged=false; log=[]; throwN=0; $('state').textContent='READY ON THE START SQUARE'; multUI(''); $('win').innerHTML='pick one die or two to start'; fairUI(); ui() }
-function start(){ if(bal<1){ bal=1000; toast('Play money topped up'); say('Out of play money. Balance topped up to 1,000') } stake=readStake(); if(bal<stake) return false; bal-=stake; phase='run'; $('state').textContent='ON THE BOARD · STAKE '+fmt(stake); fairUI(); return true }
+function start(){ if(bal<1){ bal=1000; toast('Play money topped up'); say('Out of play money. Balance topped up to 1,000') } stake=readStake(); if(bal<stake) return false; bal=Math.round((bal-stake)*100)/100; phase='run'; $('state').textContent='ON THE BOARD · STAKE '+fmt(stake); fairUI(); return true }
 async function throwDice(d){
   if(busy||phase==='over'||!W) return;
   A.unlock(); $('tip').style.opacity=0;
@@ -202,13 +202,13 @@ async function throwDice(d){
 }
 async function finish(isMax){
   busy=true; phase='over'; if(!charged) mult*=E.RTP;
-  const win=stake*mult; bal+=win; ui(); sWin();
-  banner(isMax&&mult>=E.MAX_WIN?'MAX WIN!':'GOLDEN GOOSE!','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent='SQUARE 63 REACHED'; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
+  const win=stake*mult; bal=Math.round((bal+win)*100)/100; ui(); sWin();
+  banner(isMax&&mult>=E.MAX_WIN?'MAX WIN!':'GOLDEN GOOSE!','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent=pos===E.LAST?'SQUARE 63 REACHED':'MAX WIN ON SQUARE '+pos; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
   await W.finish(); chip(mult,true); end(mult); await wait(500); hideBanner(); busy=false; await W.reset(); newRound();
 }
 async function cashOut(){
   if(phase!=='run'||!charged||busy) return;
-  busy=true; phase='over'; const win=stake*mult; bal+=win; ui(); sWin();
+  busy=true; phase='over'; const win=stake*mult; bal=Math.round((bal+win)*100)/100; ui(); sWin();
   banner('CASHED OUT','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent='CASHED OUT ON SQUARE '+pos; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
   await W.cash(); chip(mult,true); end(mult); await wait(400); hideBanner(); busy=false; await W.reset(); newRound();
 }
@@ -216,7 +216,9 @@ function end(cash){ const rv=F.reveal(); $('fairPrev').textContent='game '+rv.no
 $('c1').onclick=()=>throwDice(1); $('c2').onclick=()=>throwDice(2);
 for(const k of [1,2]){ const b=$('c'+k); b.addEventListener('pointerenter',()=>{ hoverD=k; ui() }); b.addEventListener('pointerleave',()=>{ hoverD=0; ui() }); b.addEventListener('focus',()=>{ hoverD=k; ui() }); b.addEventListener('blur',()=>{ hoverD=0; ui() }) }
 $('cash').onclick=cashOut; $('mbCash').onclick=cashOut;
-addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.target.tagName==='INPUT'){ if(e.key==='Enter') e.target.blur(); return } if(!$('how').hidden){ if(e.key==='Escape'){ closeHow(true); e.preventDefault() } else if(e.key==='Tab'){ $('go').focus({preventScroll:true}); e.preventDefault() } return } if(e.key==='Escape'&&!$('fairBox').hidden){ $('fairBox').hidden=true; $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').focus({preventScroll:true}); return } if((e.key===' '||e.key==='Enter')&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
+addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.target.tagName==='INPUT'){ if(e.key==='Enter') e.target.blur(); return } if(!$('how').hidden){ if(e.key==='Escape'){ closeHow(true); e.preventDefault() } else if(e.key==='Tab'){ $('go').focus({preventScroll:true}); e.preventDefault() } return } if(e.key==='Escape'&&!$('fairBox').hidden){ $('fairBox').hidden=true; $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').focus({preventScroll:true}); return } if(e.repeat){ if(e.key===' '||e.key==='Enter'||e.key==='1'||e.key==='2') e.preventDefault(); return } // a held key never throws again or starts the next game by itself
+  if((e.key===' '||e.key==='Enter')&&$('egg').classList.contains('on')){ if(e.target!==$('eggBtn')){ $('eggBtn').click(); e.preventDefault() } return } // the egg cracks on Space or Enter wherever the focus is
+  if((e.key===' '||e.key==='Enter')&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
   if(e.key==='1'||e.key==='2'){ throwDice(+e.key); e.preventDefault() } else if(e.key===' '){ cashOut(); e.preventDefault() } });
 addEventListener('click',e=>{ const b=e.detail>0&&e.target.closest&&e.target.closest('button'); if(b) b.blur() },true); // a mouse/touch click leaves no focus behind, so Space/Enter stay the game shortcuts; Tab focus keeps native button activation
 $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').onclick=()=>{ $('fairBox').hidden=!$('fairBox').hidden; $('fairBtn').setAttribute('aria-expanded',String(!$('fairBox').hidden)) };
