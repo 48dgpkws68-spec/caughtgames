@@ -23,7 +23,7 @@
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
 - index rekenlab op mobiel: canvas (1200 breed) schaalt naar ~330px, aslabels worden dan ~6px; grotere fontmaat of minder labels onder 600px.
 - Andere pagina's met sliders (peek/sonar/games) nalopen op aria-valuetext (index en battles 25 nov gedaan).
-- Saldo in hele centen in de andere games nalopen (PEEK! 26 nov, SONAR 27 nov, SNEAK 28 nov en GOOSE 29 nov gedaan).
+- Saldo in hele centen in de andere games nalopen (PEEK! 26 nov, SONAR 27 nov, SNEAK 28 nov, GOOSE 29 nov en FREEZE 1 dec gedaan).
 - PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - SONAR: pijltjes links/rechts op het bord door de replay laten stappen na een duik (nu alleen de knoppen ◀ ▶).

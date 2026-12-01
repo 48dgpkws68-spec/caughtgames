@@ -318,3 +318,10 @@
 - Geen RTP-wijziging (geen engine aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: e.repeat in LAST REEL/SQUISH/SONAR 3D; held-key-test vast in check.sh; codecheck freeze volgende nacht.
 - Voor Nick: niets
+
+## 2026-12-01
+- Gevonden: rooktest basislijn 81 ok, 0 fouten. Codecheck FREEZE (kort): saldo werd niet op hele centen afgerond (zelfde als PEEK!/SONAR/SNEAK/GOOSE).
+- Gedaan: FREEZE-saldo in hele centen bij elke UI-update (afronden van het saldo, niet van de uitbetaling: geen RTP-effect). Niet end-to-end getest, één regel.
+- Geen RTP-wijziging. Eindrun rooktest: 81 ok, 0 fouten.
+- Idee voor later: centen-afronding SKYLINE/PASS IT/WOBBLE; e.repeat LAST REEL/SQUISH/SONAR 3D; codecheck wobble volgende nacht.
+- Voor Nick: niets

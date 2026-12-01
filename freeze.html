@@ -157,7 +157,7 @@ function playersUI(){
 function fairUI(){ $('fairHash').textContent=' · '+F.hash.slice(0,10)+'…'; $('fairFull').textContent=(phase==='run'?'this round':'next round')+' · nonce '+F.nonce+' · seed hash: '+F.hash }
 function multUI(cls){ const el=$('mult'); el.textContent=fx(mult)+'×'; el.className=cls||''; $('mbMult').textContent=fx(mult)+'×' }
 function ui(){
-  $('bal').textContent=fmt(bal);
+  bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   const a=$('act'), m=$('mbAct'); let txt, sub, cls='', dis=false;
   if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake()) } }
   else if(phase==='run'&&me&&me.state==='run'){ txt='FREEZE!'; sub='lock in '+fmt(stake*mult); cls='freeze' }
