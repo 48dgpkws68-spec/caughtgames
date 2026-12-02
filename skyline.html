@@ -175,7 +175,7 @@ const edgeIndex=i=>Math.round((edgeOf(i)-L.E0)/L.PERIOD);
 function multUI(cls){ const el=$('mult'); el.textContent=fx(mult)+'×'; el.className=cls||''; $('mbMult').textContent=fx(mult)+'×'; $('bigT').textContent=fx(mult)+'×' }
 function fairUI(){ $('fairHash').textContent=' · '+F.hash.slice(0,10)+'…'; $('fairFull').textContent=(phase==='idle'?'next run':'this run')+' · nonce '+F.nonce+' · seed hash: '+F.hash }
 function ui(){
-  $('bal').textContent=fmt(bal);
+  bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   const run=phase==='run', canCash=run&&seg&&E.canAct(seg,mult);
   const c=$('cash'), mc=$('mbCash');
   if(phase==='idle'||phase==='end'||phase==='fade'){ const s=readStake(); c.className='go'; c.disabled=phase==='end'&&performance.now()-endAt<900; c.innerHTML='RUN<small>stake '+fmt(s)+'</small>'; mc.className='go'; mc.disabled=c.disabled; mc.textContent='RUN '+fmt(s,s%1?2:0) }

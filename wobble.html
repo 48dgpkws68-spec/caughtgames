@@ -128,7 +128,7 @@ const optsNow=()=>E.options(tower,mult,first);
 const extremes=os=>os.length?[os.reduce((a,b)=>a.p<=b.p?a:b),os.reduce((a,b)=>a.p>=b.p?a:b)]:[null,null];
 function describe(o){ return 'Layer '+(o.layer+1)+' '+LAYER_NAME[o.i] }
 function ui(){
-  $('bal').textContent=fmt(bal);
+  bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   document.body.classList.toggle('running',phase==='run');
   const canCash=phase==='run'&&!first&&!busy;
   $('cash').disabled=$('mbCash').disabled=!canCash;

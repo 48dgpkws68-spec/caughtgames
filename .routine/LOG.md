@@ -325,3 +325,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: centen-afronding SKYLINE/PASS IT/WOBBLE; e.repeat LAST REEL/SQUISH/SONAR 3D; codecheck wobble volgende nacht.
 - Voor Nick: niets
+
+## 2026-12-02
+- Gevonden: rooktest basislijn 81 ok, 0 fouten. Codecheck WOBBLE: pull/cashOut/newTower in orde (busy tot de nieuwe toren klaar is, dus een tik vlak na het einde van de ronde wist de onthulling niet), e.repeat al afgevangen. Wel: het saldo werd niet op hele centen afgerond, en in SKYLINE en PASS IT net zo.
+- Gedaan: SKYLINE, PASS IT en WOBBLE ronden het saldo bij elke UI-update af op hele centen (afronden van het saldo, niet van de uitbetaling: geen RTP-effect). Niet end-to-end getest, één regel per game.
+- Geen RTP-wijziging. Eindrun rooktest: 81 ok, 0 fouten.
+- Idee voor later: centen in LAST REEL/SQUISH/SONAR 3D; e.repeat in LAST REEL/SQUISH/SONAR 3D; codecheck skyline volgende nacht.
+- Voor Nick: niets

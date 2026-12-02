@@ -209,7 +209,7 @@ function multUI(cls){ const el=$('mult'); el.textContent=fx(mult)+'×'; el.class
 const canCash=()=>phase==='run'&&joined&&seats[0].state==='in'&&hs===0&&mult>=E.MIN_CASH;
 let uiKey='';
 function ui(force){
-  $('bal').textContent=fmt(bal);
+  bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   let txt, sub, cls='', dis=false, mtxt;
   const m=me();
   if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake()) } }
