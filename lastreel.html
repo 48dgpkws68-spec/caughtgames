@@ -458,6 +458,7 @@ addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.
   if(!$('pays').hidden){ if(e.key==='Escape'){ closePays(true); e.preventDefault() } else if(e.key==='Tab'){ $('paysX').focus({preventScroll:true}); e.preventDefault() } return }
   if(e.key==='Escape'){ if(!$('fairBox').hidden){ $('fairBox').hidden=true; $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').focus({preventScroll:true}) } return }
   if($('fsCard').classList.contains('on')) return;
+  if(e.repeat&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); return }
   if((e.key===' '||e.key==='Enter')&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(phase==='offer') doLand(); else spin() }
   else if(e.key==='d'||e.key==='D') doDouble();

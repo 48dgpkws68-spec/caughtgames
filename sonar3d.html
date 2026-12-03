@@ -191,7 +191,7 @@ const seg=$('seg'); MINES.forEach(m=>{ const b=document.createElement('button');
 function setMines(m){ if(phase==='run'||busy||!MINES.includes(m)) return; if(phase!=='idle') newBoard(); M=m; segUI(); A.unlock(); sTick() }
 function segUI(){ [...seg.children].forEach(b=>{ b.classList.toggle('on',+b.dataset.m===M); b.disabled=phase==='run' }); $('mInfo').textContent=(C-M)+' safe · '+M+' mines'; depthUI() }
 function depthUI(){ const d=$('depth'), safe=C-M; if(d.children.length!==safe){ d.innerHTML=''; for(let i=0;i<safe;i++) d.appendChild(document.createElement('i')) } const arr=[...d.children]; let k=0; arr.forEach(x=>x.className=''); tiles.forEach(T=>{ if(T.rev&&!T.mine&&arr[k]) arr[k++].className=T.free?'free':'on' }) }
-const setBal=()=>{ $('bal').textContent=fmt(bal) };
+const setBal=()=>{ bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal) }; // hele centen, saldo-afronding (geen RTP-effect)
 function multUI(cls){ const el=$('mult'); el.textContent=fmt(Math.min(mult,E.MAX_WIN))+'×'; el.className=cls||''; if(!cls&&!reduce){ el.classList.add('pop'); setTimeout(()=>el.classList.remove('pop'),200) } }
 function ui(){
   document.body.classList.toggle('running',phase==='run');
@@ -307,6 +307,7 @@ addEventListener('keydown',e=>{
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ if(e.key==='Enter') e.target.blur(); return }
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(d){ e.preventDefault(); const fromMouse=!kbOn&&hover>=0&&hover!==kb; kbOn=true; if(fromMouse) kb=hover; else{ if(kb<0) kb=14; const x=Math.max(0,Math.min(N-1,kb%N+d[0])), y=Math.max(0,Math.min(N-1,((kb/N)|0)+d[1])); kb=y*N+x } const x=kb%N, y=(kb/N)|0, T=tiles[kb]; say('Row '+(y+1)+', column '+(x+1)+': '+(T.rev?(T.mine?'mine':'sonar '+T.n):'hidden'+(T.ping!==null?', pinged '+(T.ping?'warm':'cold'):'')+(T.proven===1&&phase==='run'?', proven mine':''))); return }
+  if(e.repeat&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); return }
   if(e.key==='Enter'&&!/^(BUTTON|A)$/.test(e.target.tagName)){ e.preventDefault(); if(phase==='bust'||phase==='done') $('cash').click(); else if(kb>=0&&kbOn) dive(kb); else{ kbOn=true; if(kb<0) kb=14 } }
   else if(e.key===' '&&!/^(BUTTON|A)$/.test(e.target.tagName)){ e.preventDefault(); if(phase==='run') cashOut(); else if(phase!=='idle') $('cash').click() }
   else if(e.key==='p'||e.key==='P') togglePing();

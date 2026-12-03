@@ -198,7 +198,7 @@ $('dbl').onclick=()=>{ $('bet').value=Math.min(bal,500,readStake()*2); readStake
 $('bet').oninput=()=>ui();
 function multUI(cls){ const el=$('mult'); el.textContent=fx(run)+'×'; el.className=cls||''; if(!cls&&!reduce){ el.classList.add('pop'); setTimeout(()=>el.classList.remove('pop'),200) } $('mbMult').textContent=fx(run)+'×' }
 function ui(){
-  $('bal').textContent=fmt(bal);
+  bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   document.body.classList.add('running');   // the mobile bar always carries the SQUISH button
   const st=parseFloat($('bet').value)||stake;
   $('cash').disabled=$('mbCash').disabled=busy;
@@ -322,6 +322,7 @@ $('cash').onclick=()=>spin(); $('mbCash').onclick=()=>spin();
 $('cTurbo').onclick=()=>{ turbo=!turbo; ui() };
 $('cAuto').onclick=()=>{ if(auto>0){ auto=0; ui(); return } auto=10; ui(); if(!busy) spin() };
 addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.target.tagName==='INPUT'){ if(e.key==='Enter') e.target.blur(); return } if(!$('how').hidden){ if(e.key==='Escape'){ closeHow(true); e.preventDefault() } else if(e.key==='Tab'){ $('go').focus({preventScroll:true}); e.preventDefault() } return } if(e.key==='Escape'&&!$('fairBox').hidden){ $('fairBox').hidden=true; $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').focus({preventScroll:true}); return }
+  if(e.repeat&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); return }
   if(e.key===' '||e.key==='Enter'){ if($('intro').classList.contains('on')){ $('intro').click(); e.preventDefault(); return } if(/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return; spin(); e.preventDefault() }
   else if(e.key==='t'||e.key==='T') $('cTurbo').click(); else if(e.key==='a'||e.key==='A') $('cAuto').click() });
 addEventListener('click',e=>{ const b=e.detail>0&&e.target.closest&&e.target.closest('button'); if(b) b.blur() },true); // a mouse/touch click leaves no focus behind, so Space/Enter stay the game shortcuts; Tab focus keeps native button activation
