@@ -23,7 +23,6 @@
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
 - index rekenlab op mobiel: canvas (1200 breed) schaalt naar ~330px, aslabels worden dan ~6px; grotere fontmaat of minder labels onder 600px.
 - Andere pagina's met sliders (peek/sonar/games) nalopen op aria-valuetext (index en battles 25 nov gedaan).
-- Saldo in hele centen nalopen in LAST REEL, SQUISH JAR en SONAR 3D (de andere games zijn klaar sinds 2 dec).
 - PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - SONAR: pijltjes links/rechts op het bord door de replay laten stappen na een duik (nu alleen de knoppen ◀ ▶).
@@ -33,3 +32,4 @@
 - FREEZE/SKYLINE/PASS IT: auto-veld bij bevestigen normaliseren (onder 1.01 terug naar 0, max = max win), zoals PEEK!.
 - GOOSE 63: focus na het ei terugzetten op de knop waar de toetsenbordspeler stond (nu valt de focus op de pagina).
 - Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.
+- Held-key-test (e.repeat) vast in check.sh voor alle games.

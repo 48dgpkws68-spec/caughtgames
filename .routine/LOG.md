@@ -332,3 +332,11 @@
 - Geen RTP-wijziging. Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: centen in LAST REEL/SQUISH/SONAR 3D; e.repeat in LAST REEL/SQUISH/SONAR 3D; codecheck skyline volgende nacht.
 - Voor Nick: niets
+
+## 2026-12-03
+- Gevonden: rooktest basislijn alles ok. Codecheck: SQUISH JAR en SONAR 3D rondden het saldo niet af op hele centen (LAST REEL deed dat al via r2); LAST REEL, SQUISH JAR en SONAR 3D reageerden op een ingehouden Space/Enter (auto-repeat kon direct een nieuwe spin/duik starten of cashen).
+- Gedaan: SQUISH JAR en SONAR 3D ronden het saldo bij elke update af op hele centen (saldo, niet uitbetaling: geen RTP-effect).
+- Gedaan: LAST REEL, SQUISH JAR en SONAR 3D negeren herhaalde Space/Enter (e.repeat), zoals de andere games sinds 29 nov. Niet end-to-end getest, één regel per game.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: held-key-test in check.sh; codecheck skyline volgende nacht; SONAR replay met pijltjes.
+- Voor Nick: niets
