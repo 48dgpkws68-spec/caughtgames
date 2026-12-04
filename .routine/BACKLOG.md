@@ -25,7 +25,6 @@
 - Andere pagina's met sliders (peek/sonar/games) nalopen op aria-valuetext (index en battles 25 nov gedaan).
 - PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
-- SONAR: pijltjes links/rechts op het bord door de replay laten stappen na een duik (nu alleen de knoppen ◀ ▶).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
 - Ingehouden toetsen (e.repeat): SONAR, SNEAK, GOOSE, FREEZE, PASS IT, SKYLINE en WOBBLE gedaan (29 nov). LAST REEL, SQUISH JAR en SONAR 3D nog nalopen; bij LAST REEL kan ingehouden Space bewust doorspinnen zijn.
@@ -33,3 +32,4 @@
 - GOOSE 63: focus na het ei terugzetten op de knop waar de toetsenbordspeler stond (nu valt de focus op de pagina).
 - Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.
 - Held-key-test (e.repeat) vast in check.sh voor alle games.
+- SONAR: replay-pijltjes (4 dec) end-to-end testen met een gespeelde duik in headless.

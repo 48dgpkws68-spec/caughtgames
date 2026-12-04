@@ -340,3 +340,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: held-key-test in check.sh; codecheck skyline volgende nacht; SONAR replay met pijltjes.
 - Voor Nick: niets
+
+## 2026-12-04
+- Gevonden: rooktest basislijn alles ok (ook toetsen- en verifiertests), geen nieuwe fouten.
+- Gedaan: SONAR replay na een duik stapt nu ook met pijltje links/rechts (op het bord en elders op de pagina, niet in invoervelden of met de uitleg open); backlogpunt. Omhoog/omlaag op het bord blijft de cursor. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: replay-pijltjes e2e; held-key-test in check.sh; codecheck skyline.
+- Voor Nick: niets
