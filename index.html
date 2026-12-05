@@ -1006,11 +1006,15 @@ function lab(){
   $('kInst').textContent=(inst/N*100).toFixed(2)+'%'; $('kEdge').textContent=((1-rtp)*100).toFixed(2)+'%';
   drawHist(bins,edges,N,rtp,cash,max);
 }
+let histArgs;
 function drawHist(bins,edges,N,rtp,cash,max){
-  const W=hc.width,H=hc.height,L=90,R=W-20,T=30,B=H-80; hx.clearRect(0,0,W,H);
+  histArgs=[bins,edges,N,rtp,cash,max];
+  // on phones the 1200px canvas shrinks to ~330px: scale the text up (max 1.8x) and label every other boundary so labels stay readable
+  const k=Math.min(1.8,Math.max(1,560/(hc.clientWidth||1200))), fs=Math.round(22*k), thin=k>1.3;
+  const W=hc.width,H=hc.height,L=Math.round(90*Math.min(k,1.45)),R=W-20,T=30,B=H-Math.round(80*k); hx.clearRect(0,0,W,H);
   const mx=Math.max(...bins)/N, bw=(R-L)/bins.length;
-  hx.font='500 22px JetBrains Mono, monospace'; hx.fillStyle='#6e6785'; hx.strokeStyle='rgba(255,255,255,.06)'; hx.lineWidth=1;
-  for(let i=0;i<=4;i++){ const y=B-(B-T)*i/4; hx.beginPath(); hx.moveTo(L,y); hx.lineTo(R,y); hx.stroke(); hx.fillText((mx*i/4*100).toFixed(0)+'%',10,y+7) }
+  hx.font='500 '+fs+'px JetBrains Mono, monospace'; hx.fillStyle='#6e6785'; hx.strokeStyle='rgba(255,255,255,.06)'; hx.lineWidth=1;
+  for(let i=0;i<=4;i++){ const y=B-(B-T)*i/4; hx.beginPath(); hx.moveTo(L,y); hx.lineTo(R,y); hx.stroke(); hx.fillText((mx*i/4*100).toFixed(0)+'%',10,y+fs*.32) }
   bins.forEach((v,i)=>{ const h=(B-T)*(v/N)/mx, x=L+i*bw+6, g=hx.createLinearGradient(0,B-h,0,B); g.addColorStop(0,'#f8e3a3'); g.addColorStop(1,'#b8862b');
     hx.fillStyle=edges[i]>=cash?g:'rgba(233,196,106,.25)'; hx.beginPath(); hx.roundRect(x,B-h,bw-12,h,[8,8,0,0]); hx.fill() });
   // theory: share per bucket = P(c>=a) - P(c>=b), P(c>=v) = RTP/v up to the cap, 0 above it
@@ -1021,13 +1025,14 @@ function drawHist(bins,edges,N,rtp,cash,max){
   // labels on the bucket boundaries (bar i covers edges[i] up to edges[i+1]); the last edge only when it is a real value, not the cap's max+1
   const xl=v=>v>=1000?(v/1000)+'k':v<10?v+'':fmt(v), last=max>1000?bins.length:bins.length-1;
   hx.strokeStyle='rgba(255,255,255,.18)'; hx.lineWidth=2;
-  for(let i=0;i<=last;i++){ const x=L+i*bw, v=i===bins.length?max:edges[i]; hx.beginPath(); hx.moveTo(x,B); hx.lineTo(x,B+10); hx.stroke(); hx.fillText(xl(v),Math.min(x,R-30),B+40) }
+  for(let i=0;i<=last;i++){ const x=L+i*bw, v=i===bins.length?max:edges[i]; hx.beginPath(); hx.moveTo(x,B); hx.lineTo(x,B+10); hx.stroke(); if(!thin||i%2===0||i===last) hx.fillText(xl(v),Math.min(x,R-fs*1.4),B+Math.round(40*k)) }
   hx.textAlign='left';
   // cash-out marker
   let ci=bins.findIndex((_,i)=>cash<edges[i+1]); const cx=L+ci*bw+bw*((cash-edges[ci])/(edges[ci+1]-edges[ci]));
   hx.strokeStyle='#3ff0b0'; hx.lineWidth=3; hx.setLineDash([8,8]); hx.beginPath(); hx.moveTo(cx,T); hx.lineTo(cx,B); hx.stroke(); hx.setLineDash([]);
-  hx.fillStyle='#3ff0b0'; hx.font='600 22px JetBrains Mono, monospace'; hx.fillText('cash-out '+fmt(cash,2)+'×',Math.min(cx+10,R-230),T+24);
+  hx.fillStyle='#3ff0b0'; hx.font='600 '+fs+'px JetBrains Mono, monospace'; const cl='cash-out '+fmt(cash,2)+'×'; hx.fillText(cl,Math.max(L,Math.min(cx+10,R-hx.measureText(cl).width)),T+fs);
 }
+addEventListener('resize',()=>{ clearTimeout(drawHist.t); drawHist.t=setTimeout(()=>histArgs&&drawHist(...histArgs),150) });
 let labT; ['rRtp','rCash','rMax'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(labT);labT=setTimeout(lab,40)}));
 lab();
 $('b1m').onclick=()=>{ $('simOut').textContent='Running...'; setTimeout(()=>{ const rtp=+$('rRtp').value/100, cash=cashVal(), max=MAXES[+$('rMax').value]; let paid=0,w=0; const t0=performance.now();

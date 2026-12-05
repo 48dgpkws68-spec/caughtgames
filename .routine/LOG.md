@@ -347,3 +347,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: replay-pijltjes e2e; held-key-test in check.sh; codecheck skyline.
 - Voor Nick: niets
+
+## 2026-12-05
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten. Backlogcheck sliders: index zet aria-valuetext al dynamisch voor alle sliders (ook de omzetcalculator), peek/sonar/games hebben geen sliders: punt afgevinkt.
+- Gedaan: index rekenlab-histogram schaalt op smalle schermen de tekst mee (tot 1,8x, ~11px op een telefoon i.p.v. ~6px), toont dan elk tweede grenslabel (eerste en laatste altijd), cash-out-label blijft binnen de grafiek, en hertekent bij resize. Backlogpunt. Niet visueel gecontroleerd op 360px (screenshot toont alleen de vouw).
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: scroll-screenshot rekenlab op 360px; held-key-test in check.sh; codecheck skyline.
+- Voor Nick: niets

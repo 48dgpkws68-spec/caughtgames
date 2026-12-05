@@ -21,8 +21,6 @@
 - WOBBLE nalopen op een tik vlak na het rondeeinde die de onthulling wist (SONAR 3D 23 nov gefixt; SNEAK 28 nov nagelopen: in orde, busy tot na de reset).
 - Verifier-test SONAR 3D (scratch: rondes in node nabouwen, links door index.html) als vaste test in check.sh; nu los gedraaid.
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
-- index rekenlab op mobiel: canvas (1200 breed) schaalt naar ~330px, aslabels worden dan ~6px; grotere fontmaat of minder labels onder 600px.
-- Andere pagina's met sliders (peek/sonar/games) nalopen op aria-valuetext (index en battles 25 nov gedaan).
 - PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
@@ -33,3 +31,4 @@
 - Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.
 - Held-key-test (e.repeat) vast in check.sh voor alle games.
 - SONAR: replay-pijltjes (4 dec) end-to-end testen met een gespeelde duik in headless.
+- index rekenlab op 360px: histogram (sinds 5 dec grotere labels, om en om) visueel controleren met een echte scroll-screenshot.
