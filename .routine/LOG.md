@@ -354,3 +354,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: scroll-screenshot rekenlab op 360px; held-key-test in check.sh; codecheck skyline.
 - Voor Nick: niets
+
+## 2026-12-06
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten.
+- Gedaan: FREEZE, SKYLINE en PASS IT normaliseren het auto-cash-veld bij bevestigen (onder 1.01 terug naar 0, afgerond op centen, max 10.000 = max win), zodat het veld toont wat echt geldt; backlogpunt. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: e2e-test auto-veld; held-key-test in check.sh; codecheck skyline.
+- Voor Nick: niets

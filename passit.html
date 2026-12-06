@@ -344,7 +344,7 @@ function tick(now){
   $('bigS').textContent=hs===0&&mine?'YOU HAVE IT!':hs===0&&joined?'YOU PASS IT ON':hs>=0?nameOf(hs).toUpperCase()+' HAS IT':'IN THE AIR';
 }
 // auto target counts once it is confirmed (Enter, Tab, click elsewhere), never while it is still being typed: typing 25 at 3x used to cash out on the 2
-var autoV=parseFloat($('autoX').value)||0; $('autoX').addEventListener('change',()=>{ const a=parseFloat($('autoX').value); autoV=a>=1.01?a:0; });
+var autoV=parseFloat($('autoX').value)||0; $('autoX').addEventListener('change',()=>{ let a=parseFloat($('autoX').value); a=a>=1.01?Math.min(10000,Math.round(a*100)/100):0; $('autoX').value=a; autoV=a; });
 function autoAt(el){
   const auto=autoV;
   if(!(joined&&seats[0].state==='in'&&auto>=E.MIN_CASH)) return null;

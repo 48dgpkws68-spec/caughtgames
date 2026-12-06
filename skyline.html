@@ -275,7 +275,7 @@ $('go').onclick=e=>{ closeHow(e.detail===0); A.unlock() };
 /* ---------- frame loop ---------- */
 let last=performance.now();
 // auto target counts once it is confirmed (Enter, Tab, click elsewhere), never while it is still being typed: typing 25 at 3x used to cash out on the 2
-var autoV=parseFloat($('autoX').value)||0; $('autoX').addEventListener('change',()=>{ const a=parseFloat($('autoX').value); autoV=a>=1.01?a:0 });
+var autoV=parseFloat($('autoX').value)||0; $('autoX').addEventListener('change',()=>{ let a=parseFloat($('autoX').value); a=a>=1.01?Math.min(10000,Math.round(a*100)/100):0; $('autoX').value=a; autoV=a });
 function loop(now){
   const dt=Math.min(100,now-last); last=now;
   if(phase==='run'){
