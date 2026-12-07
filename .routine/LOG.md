@@ -361,3 +361,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: e2e-test auto-veld; held-key-test in check.sh; codecheck skyline.
 - Voor Nick: niets
+
+## 2026-12-07
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten.
+- Gedaan: GOOSE 63 zet na het gouden ei de focus terug op de knop waar de toetsenbordspeler stond (muisgebruikers houden geen focus); backlogpunt. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: e2e-test ei-focus; held-key-test in check.sh; codecheck skyline.
+- Voor Nick: niets

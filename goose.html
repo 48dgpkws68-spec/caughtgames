@@ -159,8 +159,8 @@ function ui(){
 }
 function crackEgg(v,golden){
   return new Promise(res=>{
-    const ov=$('egg'); $('eggT').textContent=golden?'THE GOLDEN GOOSE LAID AN EGG':'GOLDEN EGG!'; $('eggV').textContent=''; ov.className='eggov on'; sHonk(); $('eggBtn').focus({preventScroll:true}); // Space or Enter cracks the egg too
-    let done=false; const go=()=>{ if(done) return; done=true; $('eggBtn').blur(); ov.classList.add('cracked'); $('eggV').textContent='×'+v; sWin(); say('The egg is worth '+v+' times.'); setTimeout(()=>{ ov.className='eggov'; res() },1500) };
+    const ov=$('egg'); $('eggT').textContent=golden?'THE GOLDEN GOOSE LAID AN EGG':'GOLDEN EGG!'; $('eggV').textContent=''; const back=document.activeElement; ov.className='eggov on'; sHonk(); $('eggBtn').focus({preventScroll:true}); // Space or Enter cracks the egg too
+    let done=false; const go=()=>{ if(done) return; done=true; $('eggBtn').blur(); ov.classList.add('cracked'); $('eggV').textContent='×'+v; sWin(); say('The egg is worth '+v+' times.'); setTimeout(()=>{ ov.className='eggov'; if(back&&back!==document.body&&back.isConnected&&!back.disabled) back.focus({preventScroll:true}); res() },1500) }; // keyboard players get focus back on the button they were on
     $('eggBtn').onclick=go; setTimeout(go,reduce?300:3500);
   });
 }
