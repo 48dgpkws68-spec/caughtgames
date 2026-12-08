@@ -368,3 +368,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: e2e-test ei-focus; held-key-test in check.sh; codecheck skyline.
 - Voor Nick: niets
+
+## 2026-12-08
+- Gevonden: rooktest alles ok, maar op 360px was het inzetveld in de speelgoedgames (SKYLINE e.a. via lib/shell.css) zo smal dat "10" afgekapt als "1(" zichtbaar was.
+- Gedaan: lib/shell.css mobiel: inzetveld minimaal 56px, iets kleinere letter, smallere ½/2× knoppen; geldt voor goose, freeze, wobble, skyline, passit, lastreel, squish, sonar3d. Screenshot 360px gecontroleerd.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: inzetveld met 1000+ op 360px nalopen; held-key-test in check.sh; codecheck skyline.
+- Voor Nick: niets

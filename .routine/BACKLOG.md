@@ -32,3 +32,4 @@
 - index rekenlab op 360px: histogram (sinds 5 dec grotere labels, om en om) visueel controleren met een echte scroll-screenshot.
 - Auto-veld-normalisatie FREEZE/SKYLINE/PASS IT (6 dec) end-to-end testen (0.5 -> 0, 25000 -> 10000, 2.345 -> 2.35).
 - GOOSE 63: focusherstel na het ei (7 dec) end-to-end testen met een testhook die een ei forceert.
+- Inzetveld 360px: bedragen van 4+ cijfers (1000) nog leesbaar? (8 dec verbreed)
