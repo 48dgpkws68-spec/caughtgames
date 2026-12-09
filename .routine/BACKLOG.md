@@ -3,7 +3,6 @@
 - og-afbeeldingen (art/og-*.jpg) opnieuw maken als een game er zichtbaar anders uit gaat zien.
 - Glass Ascent (niet gelinkt) heeft mogelijk dezelfde tabblad-sprong; alleen relevant als Nick Glass ooit terugzet.
 - Toetsentest: Tab-volgorde op 360px (knoppen niet onder de vouw).
-- index: honeypot-pad laat de verzendknop uitgeschakeld en "Sending..." staan (alleen bots, formulier zelf niet aanraken).
 - Toetsentest in check.sh: klik direct na rondestart bij crash 1.00× mag niet uitbetalen (FREEZE en PEEK! zijn gefixt; harness zoals 17 nov in LOG: rAF via setTimeout, zonder WebGL).
 - Reduced motion: andere games met een eenmalig getekende canvas-achtergrond nalopen op dezelfde lege achtergrond als SONAR had (resize wist het canvas).
 - check.sh: index DOM-dump faalt soms onder hoge load ("geen DOM-dump", los 40 s en ok): tweede poging of ruimere waakhond.
@@ -33,3 +32,4 @@
 - Auto-veld-normalisatie FREEZE/SKYLINE/PASS IT (6 dec) end-to-end testen (0.5 -> 0, 25000 -> 10000, 2.345 -> 2.35).
 - GOOSE 63: focusherstel na het ei (7 dec) end-to-end testen met een testhook die een ei forceert.
 - Inzetveld 360px: bedragen van 4+ cijfers (1000) nog leesbaar? (8 dec verbreed)
+- SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.

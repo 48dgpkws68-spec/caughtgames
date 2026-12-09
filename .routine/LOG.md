@@ -375,3 +375,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: inzetveld met 1000+ op 360px nalopen; held-key-test in check.sh; codecheck skyline.
 - Voor Nick: niets
+
+## 2026-12-09
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten. Codecheck skyline: readStake/rondestart in orde (max 500, nooit boven saldo, bijvullen onder 1).
+- Gedaan: index-formulier checkt de honeypot nu vóór het uitschakelen van de knop, zodat er geen vastgelopen "Sending..." meer blijft staan; backlogpunt. Formuliermarkup en FormSubmit-doel ongemoeid. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: SKYLINE inzetveld met centen op 360px; held-key-test in check.sh; reduced-motion canvasachtergronden.
+- Voor Nick: niets

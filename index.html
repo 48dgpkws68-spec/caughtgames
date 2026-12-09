@@ -1229,8 +1229,9 @@ if(new URLSearchParams(location.search).get('interest')==='battles') $('fi').val
 $('form').addEventListener('submit',async e=>{
   e.preventDefault(); const f=e.target, msg=$('fmsg');
   if(!f.checkValidity()){ msg.style.color='var(--pink)'; msg.textContent='Please fill in your name, company and a valid work email.'; return }
+  if(f.elements._honey&&f.elements._honey.value) return; // bots: stay silent, never lock the button
   const sb=f.querySelector('button[type=submit]'); if(sb.disabled) return; sb.disabled=true; msg.style.color='var(--muted)'; msg.textContent='Sending...';
-  const data=Object.fromEntries(new FormData(f)); if(data._honey) return; data._subject='Caught Games demo request: '+data.company; data._template='table';
+  const data=Object.fromEntries(new FormData(f)); data._subject='Caught Games demo request: '+data.company; data._template='table';
   try{ const r=await fetch('https://formsubmit.co/ajax/nick@caughtgames.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     // FormSubmit answers 200 with success "false" when the address is not activated yet: never show a false "thanks"
