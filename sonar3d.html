@@ -310,6 +310,7 @@ addEventListener('keydown',e=>{
   if(e.repeat&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); return }
   if(e.key==='Enter'&&!/^(BUTTON|A)$/.test(e.target.tagName)){ e.preventDefault(); if(phase==='bust'||phase==='done') $('cash').click(); else if(kb>=0&&kbOn) dive(kb); else{ kbOn=true; if(kb<0) kb=14 } }
   else if(e.key===' '&&!/^(BUTTON|A)$/.test(e.target.tagName)){ e.preventDefault(); if(phase==='run') cashOut(); else if(phase!=='idle') $('cash').click() }
+  else if(e.repeat) return;
   else if(e.key==='p'||e.key==='P') togglePing();
   else if(['1','2','3','4'].includes(e.key)) setMines(MINES[+e.key-1]);
 });

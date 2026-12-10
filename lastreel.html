@@ -461,6 +461,7 @@ addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.
   if(e.repeat&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); return }
   if((e.key===' '||e.key==='Enter')&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(phase==='offer') doLand(); else spin() }
+  else if(e.repeat) return;
   else if(e.key==='d'||e.key==='D') doDouble();
   else if(e.key==='p'||e.key==='P') openPays() });
 addEventListener('click',e=>{ const b=e.detail>0&&e.target.closest&&e.target.closest('button'); if(b) b.blur() },true); // a mouse/touch click leaves no focus behind, so Space/Enter stay the game shortcuts; Tab focus keeps native button activation

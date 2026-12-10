@@ -24,7 +24,6 @@
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
-- Ingehouden toetsen (e.repeat): SONAR, SNEAK, GOOSE, FREEZE, PASS IT, SKYLINE en WOBBLE gedaan (29 nov). LAST REEL, SQUISH JAR en SONAR 3D nog nalopen; bij LAST REEL kan ingehouden Space bewust doorspinnen zijn.
 - Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.
 - Held-key-test (e.repeat) vast in check.sh voor alle games.
 - SONAR: replay-pijltjes (4 dec) end-to-end testen met een gespeelde duik in headless.
@@ -33,3 +32,4 @@
 - GOOSE 63: focusherstel na het ei (7 dec) end-to-end testen met een testhook die een ei forceert.
 - Inzetveld 360px: bedragen van 4+ cijfers (1000) nog leesbaar? (8 dec verbreed)
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
+- Held-key-test ook voor lettertoetsen (T/A in SQUISH, P in SONAR 3D, D in LAST REEL): toggle mag bij ingehouden toets maar één keer wisselen.

@@ -382,3 +382,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: SKYLINE inzetveld met centen op 360px; held-key-test in check.sh; reduced-motion canvasachtergronden.
 - Voor Nick: niets
+
+## 2026-12-10
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten. Backlogcheck: LAST REEL, SQUISH JAR en SONAR 3D negeerden ingehouden Space/Enter al, maar lettertoetsen niet.
+- Gedaan: ingehouden lettertoetsen genegeerd (SQUISH T/A wisselde turbo/auto steeds aan/uit, SONAR 3D P flipte de ping, LAST REEL D voor double); backlogpunt afgesloten. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: held-key-test lettertoetsen in check.sh; SKYLINE inzetveld met centen op 360px; reduced-motion canvasachtergronden.
+- Voor Nick: niets
