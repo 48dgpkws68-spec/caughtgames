@@ -445,9 +445,11 @@ function renderPlayers(){
   if(myBet){
     const st=myBet.out?`<span class="st w">${myBet.out.toFixed(2)}×</span>`:phase==='crash'?`<span class="st l">${T('lost')}</span>`:`<span class="st p">${T('inplay')}</span>`;
     rows.unshift(`<li class="me"><span class="av">★</span><span class="nm">${T('you')}</span><span class="bt">${fmt(myBet.amt)}</span>${st}</li>`);
+  } else if(phase==='bet'&&queued){ // eigen inzet al zichtbaar tijdens de inzetfase
+    rows.unshift(`<li class="me"><span class="av">★</span><span class="nm">${T('you')}</span><span class="bt">${fmt(queued)}</span><span class="st p">…</span></li>`);
   }
   $('players').innerHTML=rows.join('');
-  const n=bots.length+(myBet?1:0), out=bots.filter(b=>b.done).length+(myBet&&myBet.out?1:0);
+  const n=bots.length+(myBet||(phase==='bet'&&queued)?1:0), out=bots.filter(b=>b.done).length+(myBet&&myBet.out?1:0);
   $('plc').textContent=phase==='bet'?`${n} ${T('plN')}`:`${out}/${n} ${T('cashed')}`;
 }
 function renderHist(){
@@ -501,13 +503,13 @@ document.addEventListener('pointerdown',()=>audio(),{once:true});
 document.addEventListener('visibilitychange',()=>{ if(!actx) return; if(document.hidden) actx.suspend(); else actx.resume() }); // geen geluid uit een verborgen tabblad
 $('act').onclick=()=>{ audio();
   if(phase==='run'&&myBet&&!myBet.out) return mult<crashAt&&cashOut(); // crash 1.00×: een klik vóór het eerste frame telt niet als uitcashen
-  if(queued){ bal=cents(bal+queued); queued=null; setBal(); say(T('cancelled')); return updateBtn() }
+  if(queued){ bal=cents(bal+queued); queued=null; setBal(); say(T('cancelled')); renderPlayers(); return updateBtn() }
   const a=Math.floor(+$('bet').value*100)/100;
   if(!(a>=1)) return say(T('min'));
   if(a>bal) return say(T('broke'));
   bal=cents(bal-a); queued=a; setBal();
   say(phase==='bet'?T('ready',fmt(a)):T('queued',fmt(a)));
-  updateBtn();
+  renderPlayers(); updateBtn();
 };
 $('quick').onclick=e=>{ const v=e.target.dataset.v; if(v) $('bet').value=v };
 $('half').onclick=()=>{$('bet').value=Math.max(1,Math.floor(+$('bet').value/2))||1};

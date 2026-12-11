@@ -20,7 +20,6 @@
 - WOBBLE nalopen op een tik vlak na het rondeeinde die de onthulling wist (SONAR 3D 23 nov gefixt; SNEAK 28 nov nagelopen: in orde, busy tot na de reset).
 - Verifier-test SONAR 3D (scratch: rondes in node nabouwen, links door index.html) als vaste test in check.sh; nu los gedraaid.
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
-- PEEK!: eigen ingezette bet al tijdens de inzetfase in de spelerslijst tonen (nu pas bij de start van de ronde).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
@@ -33,3 +32,4 @@
 - Inzetveld 360px: bedragen van 4+ cijfers (1000) nog leesbaar? (8 dec verbreed)
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
 - Held-key-test ook voor lettertoetsen (T/A in SQUISH, P in SONAR 3D, D in LAST REEL): toggle mag bij ingehouden toets maar één keer wisselen.
+- PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).

@@ -389,3 +389,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: held-key-test lettertoetsen in check.sh; SKYLINE inzetveld met centen op 360px; reduced-motion canvasachtergronden.
 - Voor Nick: niets
+
+## 2026-12-11
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten (battles 360px nagekeken).
+- Gedaan: PEEK!/Vault Heist tonen je eigen inzet nu al tijdens de inzetfase bovenaan de spelerslijst (gouden YOU-rij met …, telt mee in het aantal spelers, verdwijnt bij annuleren); backlogpunt. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: e2e-test eigen bet in inzetfase; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
+- Voor Nick: niets
