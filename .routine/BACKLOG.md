@@ -5,7 +5,6 @@
 - Toetsentest: Tab-volgorde op 360px (knoppen niet onder de vouw).
 - Toetsentest in check.sh: klik direct na rondestart bij crash 1.00× mag niet uitbetalen (FREEZE en PEEK! zijn gefixt; harness zoals 17 nov in LOG: rAF via setTimeout, zonder WebGL).
 - Reduced motion: andere games met een eenmalig getekende canvas-achtergrond nalopen op dezelfde lege achtergrond als SONAR had (resize wist het canvas).
-- check.sh: index DOM-dump faalt soms onder hoge load ("geen DOM-dump", los 40 s en ok): tweede poging of ruimere waakhond.
 - check.sh: tabwissel-test (verbergen/tonen 5x, daarna nog 1 renderloop per frame) voor SNEAK en een speelgoedgame; 13 nov alleen los gemeten op de nieuwe SNEAK.
 - Renderloop in passit/skyline/freeze/sonar (eigen loops in de html) nalopen op dezelfde verdubbeling bij tabwissel.
 - check.sh: mobiele how-to-screenshot van GOOSE 63 op 360px toont een lege startknop; dat is een artefact van virtuele tijd (DOM en echte-tijd-screenshot tonen LET'S GO). Eventueel 360px-screenshots in echte tijd nemen.
@@ -33,3 +32,4 @@
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
 - Held-key-test ook voor lettertoetsen (T/A in SQUISH, P in SONAR 3D, D in LAST REEL): toggle mag bij ingehouden toets maar één keer wisselen.
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
+- Codecheck freeze of wobble (wisselrooster liep sinds 9 dec niet door).

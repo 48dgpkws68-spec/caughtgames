@@ -396,3 +396,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: e2e-test eigen bet in inzetfase; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
 - Voor Nick: niets
+
+## 2026-12-12
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten.
+- Gedaan: check.sh doet de DOM-dump per pagina nu tot 2 keer als de uitvoer leeg is, zodat een vals "geen DOM-dump" onder hoge load verdwijnt; backlogpunt. Alleen de rooktest gewijzigd, site ongemoeid.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: zelfde herkansing voor vault- en nogl-dump; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
+- Voor Nick: niets
