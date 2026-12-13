@@ -403,3 +403,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: zelfde herkansing voor vault- en nogl-dump; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
 - Voor Nick: niets
+
+## 2026-12-13
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten.
+- Gedaan: check.sh herkanst nu ook de vault- en index-zonder-WebGL-DOM-dump tot 2 keer bij lege uitvoer (zoals 12 dec per pagina), tegen valse "geen DOM-dump" onder load. Alleen de rooktest gewijzigd, site ongemoeid.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden; codecheck wobble.
+- Voor Nick: niets

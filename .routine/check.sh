@@ -73,11 +73,14 @@ if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev
 errs=$(grep -E "CONSOLE.*(Error|Uncaught)|Failed to load" "$OUT/vault-mob360.log" 2>/dev/null | grep -v favicon)
 if [ ! -s "$OUT/vault-mob360.png" ]; then echo "FOUT vault (mob360): geen screenshot"; FAIL=1
 elif [ -n "$errs" ]; then echo "FOUT vault (mob360):"; echo "$errs" | head -5; FAIL=1; else echo "ok   vault (mob360)"; fi
-rm -rf "$PROF"; mkdir -p "$PROF"
-"$CHROME" --headless=new --user-data-dir="$PROF" --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1440,900 \
-  --virtual-time-budget=6000 --dump-dom "http://127.0.0.1:$PORT/peek.html#play-vault" > "$OUT/vault-dom.html" 2>/dev/null &
-CPID=$!; for i in {1..90}; do kill -0 $CPID 2>/dev/null || break; sleep 1; done
-if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev/null; sleep 1; fi
+for try in 1 2; do
+  rm -rf "$PROF"; mkdir -p "$PROF"
+  "$CHROME" --headless=new --user-data-dir="$PROF" --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1440,900 \
+    --virtual-time-budget=6000 --dump-dom "http://127.0.0.1:$PORT/peek.html#play-vault" > "$OUT/vault-dom.html" 2>/dev/null &
+  CPID=$!; for i in {1..90}; do kill -0 $CPID 2>/dev/null || break; sleep 1; done
+  if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev/null; sleep 1; fi
+  [ -s "$OUT/vault-dom.html" ] && break
+done
 if [ ! -s "$OUT/vault-dom.html" ]; then echo "FOUT vault (dom): geen DOM-dump"; FAIL=1
 else
   bad=$(python3 -c "import re,sys;t=open(sys.argv[1],encoding='utf-8',errors='replace').read();t=re.sub(r'(?is)<(script|style|template)\b.*?</\1>','',t);t=re.sub(r'<[^>]+>',' ',t);print('\n'.join(sorted(set(m.group(0) for m in re.finditer(r'.{0,40}\b(undefined|NaN|\[object Object\])\b.{0,20}',t)))))" "$OUT/vault-dom.html")
@@ -85,11 +88,14 @@ else
   if [ -n "$bad" ]; then echo "FOUT vault (dom):"; echo "$bad" | head -5; FAIL=1; else echo "ok   vault (dom)"; fi
 fi
 # Index zonder WebGL (GPU geblokkeerd/VM/bedrijfslaptop): geen console-fouten en de verifier moet nog werken
-rm -rf "$PROF"; mkdir -p "$PROF"
-"$CHROME" --headless=new --user-data-dir="$PROF" --disable-gpu --disable-webgl --disable-3d-apis --window-size=1440,900 \
-  --virtual-time-budget=6000 --enable-logging=stderr --v=0 --dump-dom "http://127.0.0.1:$PORT/index.html?seed=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&client=c&nonce=1#fair" > "$OUT/index-nogl-dom.html" 2> "$OUT/index-nogl.log" &
-CPID=$!; for i in {1..90}; do kill -0 $CPID 2>/dev/null || break; sleep 1; done
-if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev/null; sleep 1; fi
+for try in 1 2; do
+  rm -rf "$PROF"; mkdir -p "$PROF"
+  "$CHROME" --headless=new --user-data-dir="$PROF" --disable-gpu --disable-webgl --disable-3d-apis --window-size=1440,900 \
+    --virtual-time-budget=6000 --enable-logging=stderr --v=0 --dump-dom "http://127.0.0.1:$PORT/index.html?seed=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&client=c&nonce=1#fair" > "$OUT/index-nogl-dom.html" 2> "$OUT/index-nogl.log" &
+  CPID=$!; for i in {1..90}; do kill -0 $CPID 2>/dev/null || break; sleep 1; done
+  if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev/null; sleep 1; fi
+  [ -s "$OUT/index-nogl-dom.html" ] && break
+done
 errs=$(grep -E "CONSOLE.*(Uncaught)|Failed to load" "$OUT/index-nogl.log" 2>/dev/null | grep -v favicon)
 if [ ! -s "$OUT/index-nogl-dom.html" ]; then echo "FOUT index (zonder WebGL): geen DOM-dump"; FAIL=1
 elif [ -n "$errs" ]; then echo "FOUT index (zonder WebGL):"; echo "$errs" | head -5; FAIL=1; elif ! grep -q 'id="fRes"[^>]*>2.08×<' "$OUT/index-nogl-dom.html"; then echo "FOUT index (zonder WebGL): verifier rekent niet (2.08× verwacht)"; FAIL=1
