@@ -89,7 +89,7 @@
     <li><div><b>Tap a block</b> to see its fall chance and what it pays. Tap again (or PULL) to slide it out.</div></li>
     <li><div><b>Edges are steady, centres pay more.</b> Every pull weakens the tower, so the odds change all the time.</div></li>
     <li><div><b>Cash out any time</b> after the first pull. If the tower falls, the stake is gone.</div></li>
-    <li><div><b>Drag</b> or use the arrows to turn the tower and reach every block.</div></li>
+    <li><div><b>Drag</b> or use ← → to turn the tower and reach every block. On a keyboard, ↑ ↓ pick a block and Enter pulls it.</div></li>
   </ol>
   <button id="go" class="go">LET'S PULL</button>
 </div></div>
@@ -151,6 +151,7 @@ function fairUI(){ $('fairHash').textContent=' · '+F.hash.slice(0,10)+'…'; $(
 
 /* ---------- flow ---------- */
 function select(s){ if(busy||phase==='over') return; if(s&&sel&&s.layer===sel.layer&&s.i===sel.i){ pullSel(); return } sel=s; W.select(s); if(s) sSel(); ui() }
+function cycleSel(d){ if(busy||phase==='over') return; const os=optsNow().slice().sort((a,b)=>a.layer-b.layer||a.i-b.i); if(!os.length) return; let k=sel?os.findIndex(o=>o.layer===sel.layer&&o.i===sel.i):-1; k=k<0?(d>0?0:os.length-1):(k+d+os.length)%os.length; const o=os[k]; select({layer:o.layer,i:o.i}); say(describe(o)+'. ×'+fx(o.m)+', '+pct(o.p)+' fall chance. Enter to pull.') } // keyboard: up/down walk through the pullable blocks
 function pullSel(){ if(sel){ const o=E.option(tower,sel.layer,sel.i,mult,first); if(o) pull(o) } }
 async function pull(o){
   if(busy||phase==='over'||!W) return;
@@ -185,7 +186,7 @@ $('lab').addEventListener('click',e=>{ if(e.target.id==='labPull') pullSel() });
 $('cash').onclick=()=>cashOut(); $('mbCash').onclick=()=>cashOut();
 $('rotL').onclick=()=>W&&W.rotate(-Math.PI/2); $('rotR').onclick=()=>W&&W.rotate(Math.PI/2);
 addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.target.tagName==='INPUT'){ if(e.key==='Enter') e.target.blur(); return } if(!$('how').hidden){ if(e.key==='Escape'){ closeHow(true); e.preventDefault() } else if(e.key==='Tab'){ $('go').focus({preventScroll:true}); e.preventDefault() } return } if(e.key==='Escape'&&!$('fairBox').hidden){ $('fairBox').hidden=true; $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').focus({preventScroll:true}); return } if(e.repeat&&(e.key===' '||e.key==='Enter'||e.key==='1'||e.key==='2')){ e.preventDefault(); return } if((e.key===' '||e.key==='Enter')&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
-  if(e.key==='1') $('cSafe').click(); else if(e.key==='2') $('cBold').click(); else if(e.key==='ArrowLeft') $('rotL').click(); else if(e.key==='ArrowRight') $('rotR').click(); else if(e.key===' '){ cashOut(); e.preventDefault() } else if(e.key==='Enter') pullSel() });
+  if(e.key==='1') $('cSafe').click(); else if(e.key==='2') $('cBold').click(); else if(e.key==='ArrowLeft') $('rotL').click(); else if(e.key==='ArrowRight') $('rotR').click(); else if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); cycleSel(e.key==='ArrowUp'?1:-1) } else if(e.key===' '){ cashOut(); e.preventDefault() } else if(e.key==='Enter') pullSel() });
 addEventListener('click',e=>{ const b=e.detail>0&&e.target.closest&&e.target.closest('button'); if(b) b.blur() },true); // a mouse/touch click leaves no focus behind, so Space/Enter stay the game shortcuts; Tab focus keeps native button activation
 $('fairBtn').setAttribute('aria-expanded','false'); $('fairBtn').onclick=()=>{ $('fairBox').hidden=!$('fairBox').hidden; $('fairBtn').setAttribute('aria-expanded',String(!$('fairBox').hidden)) };
 const openHow=()=>{ $('how').hidden=false; setTimeout(()=>$('go').focus({preventScroll:true}),0) };

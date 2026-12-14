@@ -9,7 +9,6 @@
 - Renderloop in passit/skyline/freeze/sonar (eigen loops in de html) nalopen op dezelfde verdubbeling bij tabwissel.
 - check.sh: mobiele how-to-screenshot van GOOSE 63 op 360px toont een lege startknop; dat is een artefact van virtuele tijd (DOM en echte-tijd-screenshot tonen LET'S GO). Eventueel 360px-screenshots in echte tijd nemen.
 - check.sh: auto-cash-test SKYLINE/PASS IT (rAF via setTimeout met af en toe 6 s gat, auto 1.5: elke winst exact 1.50 of de vangwaarde). Harness stond 18 nov in de scratchpad; virtuele tijd gaf grillig weinig rondes, dus echte tijd of meer budget nodig.
-- WOBBLE: blokken kiezen met het toetsenbord (nu alleen 1/2 voor veiligste/boldste); bv. pijlen door de pakbare blokken.
 - WOBBLE: verifier op index voor een gespeelde toren (zoals SONAR), nu staat de formule alleen in het FAIR-paneel.
 - Racetest in check.sh: tweede RUN/Space tijdens de fade naar idle (SKYLINE, 19 nov gefixt) mag nooit een run zonder segment starten; harness stond 19 nov in de scratchpad (hold-server houdt dump-dom open).
 - Andere games nalopen op async overgangen (await tussen fase-wissels) waar een tweede druk tussendoor glipt; PEEK! startRun is al bewaakt (starting-vlag).
@@ -33,3 +32,4 @@
 - Held-key-test ook voor lettertoetsen (T/A in SQUISH, P in SONAR 3D, D in LAST REEL): toggle mag bij ingehouden toets maar één keer wisselen.
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
 - Codecheck freeze of wobble (wisselrooster liep sinds 9 dec niet door).
+- WOBBLE: pijl omhoog/omlaag-selectie (14 dec) end-to-end testen; selectie van een blok op de achterkant draait de toren nog niet mee.

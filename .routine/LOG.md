@@ -410,3 +410,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden; codecheck wobble.
 - Voor Nick: niets
+
+## 2026-12-14
+- Gevonden: rooktest basislijn alles ok, geen nieuwe fouten. Codecheck wobble: pull/cashOut/readStake in orde (busy-vlag, inzet nooit boven saldo).
+- Gedaan: WOBBLE blokken kiezen met het toetsenbord: pijl omhoog/omlaag loopt door de pakbare blokken (met schermlezertekst), Enter trekt; how-to vermeldt het. Backlogpunt. Niet end-to-end getest.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: toren meedraaien naar een gekozen blok op de achterkant; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
+- Voor Nick: niets
