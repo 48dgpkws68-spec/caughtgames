@@ -417,3 +417,12 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: toren meedraaien naar een gekozen blok op de achterkant; held-key-test lettertoetsen in check.sh; reduced-motion canvasachtergronden.
 - Voor Nick: niets
+
+## 2026-12-15
+- Gevonden: rooktest basislijn 81 ok, 0 fouten, screenshots netjes (lege GOOSE-knop op 360px is het bekende artefact). Codecheck PASS IT: inzet, auto-cash, route en uitbetaling in orde; wel misten de bots na een verborgen tabblad hun cash-out en gingen ze onterecht mee in de BOOM. WOBBLE: pijltje omhoog/omlaag voordat de 3D geladen was gaf een fout.
+- Gedaan: PASS IT-bots cashen op het exacte moment langs de route, ook in ingehaalde tijd (alleen weergave). Bewezen met nepklok: 1500 rondes op 60 fps en 1500 met sprongen van 9 s, geen bot boven het crashpunt, aandeel uitgecasht 27% en 29%.
+- Gedaan: WOBBLE draait bij pijltjesselectie naar de dichtstbijzijnde hoek als het blok na slepen van opzij staat, en negeert pijltjes tot de 3D geladen is. Selectie met pijltjes is end-to-end getest; het meedraaien zelf niet visueel.
+- Gedaan: rooktest (keys.html) controleert nu in alle 11 games ingehouden toetsen (Space, Enter, 1, 2, 3, T, A, P, D) en de pijltjesselectie van WOBBLE.
+- Geen RTP-wijziging (geen engine of uitbetaling aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
+- Idee voor later: screenshot van het meedraaien in WOBBLE; codecheck skyline; 360px-screenshots in echte tijd.
+- Voor Nick: niets

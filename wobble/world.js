@@ -128,6 +128,8 @@ export function createWorld(canvas, opts = {}) {
     hint(list) { hints = list || []; paint(); },
     anchor,
     rotate(d) { yawWant += d; },
+    // keyboard selection: after a drag the block's end can be side-on; snap to the nearest corner view, where every layer shows its ends
+    face(sel) { if (!sel) return; const a = slot(sel.layer, sel.i).axis; if (Math.abs(a.x * Math.sin(yawWant) + a.z * Math.cos(yawWant)) < 0.5) yawWant = Math.PI / 4 + Math.round((yawWant - Math.PI / 4) / (Math.PI / 2)) * (Math.PI / 2); },
     async pull(layer, i, risk, fall) {
       const b = blocks[layer][i]; if (!b) return;
       const s = slot(layer, i), axis = s.axis.clone();

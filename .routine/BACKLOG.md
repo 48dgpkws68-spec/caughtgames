@@ -12,7 +12,7 @@
 - WOBBLE: verifier op index voor een gespeelde toren (zoals SONAR), nu staat de formule alleen in het FAIR-paneel.
 - Racetest in check.sh: tweede RUN/Space tijdens de fade naar idle (SKYLINE, 19 nov gefixt) mag nooit een run zonder segment starten; harness stond 19 nov in de scratchpad (hold-server houdt dump-dom open).
 - Andere games nalopen op async overgangen (await tussen fase-wissels) waar een tweede druk tussendoor glipt; PEEK! startRun is al bewaakt (starting-vlag).
-- PASS IT: na een verborgen tabblad cashen de bots niet meer in de ingehaalde tijd (alleen beeld, geen uitbetaling van de speler); en bij terugkeer in de eindfase kan de explosie-animatie nog doorlopen in de nieuwe ronde (cosmetisch).
+- PASS IT: bij terugkeer uit een verborgen tabblad in de eindfase kan de explosie-animatie nog doorlopen in de nieuwe ronde (cosmetisch).
 - SONAR 3D: eerste pijltoets na muisgebruik (21 nov) end-to-end testen; headless geeft de 3D-hover geen tegel.
 - SQUISH JAR: max-win-pad (rush banner en HUD na de cap, 22 nov) end-to-end testen met een testhook die een capped ronde nabootst; echte capped rondes zijn te zeldzaam.
 - WOBBLE nalopen op een tik vlak na het rondeeinde die de onthulling wist (SONAR 3D 23 nov gefixt; SNEAK 28 nov nagelopen: in orde, busy tot na de reset).
@@ -21,15 +21,12 @@
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
 - check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
-- Held-key-test (scratch 29 nov: 20x keydown met repeat, saldo moet gelijk blijven) als vaste test in check.sh of keys.html.
-- Held-key-test (e.repeat) vast in check.sh voor alle games.
 - SONAR: replay-pijltjes (4 dec) end-to-end testen met een gespeelde duik in headless.
 - index rekenlab op 360px: histogram (sinds 5 dec grotere labels, om en om) visueel controleren met een echte scroll-screenshot.
 - Auto-veld-normalisatie FREEZE/SKYLINE/PASS IT (6 dec) end-to-end testen (0.5 -> 0, 25000 -> 10000, 2.345 -> 2.35).
 - GOOSE 63: focusherstel na het ei (7 dec) end-to-end testen met een testhook die een ei forceert.
 - Inzetveld 360px: bedragen van 4+ cijfers (1000) nog leesbaar? (8 dec verbreed)
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
-- Held-key-test ook voor lettertoetsen (T/A in SQUISH, P in SONAR 3D, D in LAST REEL): toggle mag bij ingehouden toets maar één keer wisselen.
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
-- Codecheck freeze of wobble (wisselrooster liep sinds 9 dec niet door).
-- WOBBLE: pijl omhoog/omlaag-selectie (14 dec) end-to-end testen; selectie van een blok op de achterkant draait de toren nog niet mee.
+- WOBBLE: meedraaien bij pijltjesselectie na slepen (15 dec) met een screenshot controleren.
+- Codecheck skyline grondig (aan de beurt na passit, 15 dec).

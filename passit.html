@@ -323,13 +323,12 @@ function tick(now){
   // the bomb above it, the multiplier at the catch
   const ac=autoAt(el);
   if(ac&&!E.endAt(ac.m,crash)){ mult=ac.m; hs=0; cash(true) }
+  botsCash(lastEl,el);
   mult=E.multAt(el); lastEl=el;
   const end=E.endAt(mult,crash);
   if(end){ toEnd(end,el); return }
   W.setTime(el,mult);
   const hi=E.holderAt(route,el); hs=hi>=0?route[hi].seat:-1;
-  // bots cash out while they hold it
-  if(hs>=0){ const p=seats[hs]; if(!p.you&&p.state==='in'&&mult>=p.target&&el-route[hi].t0>=p.react&&mult>=E.MIN_CASH){ p.state='out'; p.out=mult; W.cashed(hs,mult); W.tag(hs,'×'+fx(mult),'safe'); sBot() } }
   // hold changes
   if(hs!==lastHs){
     if(hs>=0) sCatch(); else if(lastHs>=0) sThrow();
@@ -355,6 +354,17 @@ function autoAt(el){
     if(t<r.t1&&t<=el) return {t,m:E.multAt(t)};
   }
   return null;
+}
+// bots cash out while they hold it, at the exact moment their target and reaction time are met: after a hidden tab the
+// missed stretch is played back along the route, so they leave at the multiplier they would have had
+function botsCash(from,el){
+  for(const r of route){
+    if(r.t0>el) break; if(r.t1<=from) continue;
+    const p=seats[r.seat]; if(!p||p.you||p.state!=='in') continue;
+    const goal=Math.max(E.MIN_CASH,p.target); let t=Math.max(r.t0+p.react,E.msTo(goal)); while(E.multAt(t)<goal&&t<r.t1) t+=1;
+    const m=E.multAt(t); if(t>=r.t1||t>el||E.endAt(m,crash)) continue;
+    p.state='out'; p.out=m; W.cashed(r.seat,m); W.tag(r.seat,'×'+fx(m),'safe'); if(el-t<250) sBot();
+  }
 }
 let last=performance.now();
 function loop(now){

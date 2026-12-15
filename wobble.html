@@ -151,7 +151,7 @@ function fairUI(){ $('fairHash').textContent=' · '+F.hash.slice(0,10)+'…'; $(
 
 /* ---------- flow ---------- */
 function select(s){ if(busy||phase==='over') return; if(s&&sel&&s.layer===sel.layer&&s.i===sel.i){ pullSel(); return } sel=s; W.select(s); if(s) sSel(); ui() }
-function cycleSel(d){ if(busy||phase==='over') return; const os=optsNow().slice().sort((a,b)=>a.layer-b.layer||a.i-b.i); if(!os.length) return; let k=sel?os.findIndex(o=>o.layer===sel.layer&&o.i===sel.i):-1; k=k<0?(d>0?0:os.length-1):(k+d+os.length)%os.length; const o=os[k]; select({layer:o.layer,i:o.i}); say(describe(o)+'. ×'+fx(o.m)+', '+pct(o.p)+' fall chance. Enter to pull.') } // keyboard: up/down walk through the pullable blocks
+function cycleSel(d){ if(busy||phase==='over'||!W) return; const os=optsNow().slice().sort((a,b)=>a.layer-b.layer||a.i-b.i); if(!os.length) return; let k=sel?os.findIndex(o=>o.layer===sel.layer&&o.i===sel.i):-1; k=k<0?(d>0?0:os.length-1):(k+d+os.length)%os.length; const o=os[k]; select({layer:o.layer,i:o.i}); W.face(sel); say(describe(o)+'. ×'+fx(o.m)+', '+pct(o.p)+' fall chance. Enter to pull.') } // keyboard: up/down walk through the pullable blocks
 function pullSel(){ if(sel){ const o=E.option(tower,sel.layer,sel.i,mult,first); if(o) pull(o) } }
 async function pull(o){
   if(busy||phase==='over'||!W) return;
@@ -200,7 +200,7 @@ try{
   W=createWorld($('view'),{ onSelect:s=>select(s) });
   W.build(tower);
   const follow=()=>{ const lab=$('lab'); if(!lab.hidden&&sel){ const p=W.anchor(sel); if(p) lab.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-100%)' } requestAnimationFrame(follow) }; follow();
-}catch(err){ console.error(err); const nop=async()=>{}; W={build(){},select(){},hint(){},anchor(){return null},rotate(){},pull:nop,rebuild:nop}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:24px var(--display)">3D could not start</b><p>This browser blocks WebGL. You can still play with the SAFEST and BOLDEST buttons.</p></div></div>') }
+}catch(err){ console.error(err); const nop=async()=>{}; W={build(){},select(){},hint(){},anchor(){return null},rotate(){},face(){},pull:nop,rebuild:nop}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:24px var(--display)">3D could not start</b><p>This browser blocks WebGL. You can still play with the SAFEST and BOLDEST buttons.</p></div></div>') }
 fairUI(); ui();
 let seen=false; try{ seen=localStorage.getItem('wobble-how')==='1' }catch(e){} if(!seen&&!embed) openHow();
 window.__wobble={ get state(){ return {phase,mult,first,busy,bal,sel} }, pull:(L,i)=>{ const o=E.option(tower,L,i,mult,first); if(o) return pull(o) }, safest:()=>$('cSafe').click(), boldest:()=>$('cBold').click(), select, cashOut };
