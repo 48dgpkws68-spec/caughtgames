@@ -29,4 +29,6 @@
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
 - WOBBLE: meedraaien bij pijltjesselectie na slepen (15 dec) met een screenshot controleren.
-- Codecheck skyline grondig (aan de beurt na passit, 15 dec).
+- SKYLINE/FREEZE/PASS IT: knoptekst alleen herschrijven als hij verandert (PASS IT doet dat al), scheelt werk per frame.
+- Echte muis- en toetsinvoer via CDP (python, alleen stdlib, 16 dec in de scratchpad) als vast testscript in .routine zetten; daarmee kunnen de open e2e-punten (auto-veld, SONAR replay, PEEK! bet) afgewerkt worden.
+- Codecheck lastreel grondig (aan de beurt na skyline, 16 dec).

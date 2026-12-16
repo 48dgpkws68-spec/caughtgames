@@ -119,3 +119,5 @@ body.embed .brand{display:none}
   .plabel{padding:4px 8px 5px}.plabel b{font-size:15px}.plabel small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* a button label that is rewritten every frame (CASH OUT + amount) must not be the mouse target: when the pressed node is replaced before release the browser drops the click */
+button *{pointer-events:none}

@@ -426,3 +426,12 @@
 - Geen RTP-wijziging (geen engine of uitbetaling aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: screenshot van het meedraaien in WOBBLE; codecheck skyline; 360px-screenshots in echte tijd.
 - Voor Nick: niets
+
+## 2026-12-16
+- Gevonden: rooktest basislijn 81 ok, 0 fouten, screenshots netjes. Codecheck SKYLINE met echte muis- en toetsinvoer (headless): (1) inzetveld leegmaken sprong meteen terug op 1, dus "25" typen gaf 125 en "7.5" gaf 7.55 (code ook in FREEZE en PASS IT); (2) een muisklik precies op het bedrag in CASH OUT kon verloren gaan, omdat die tekst elk frame vervangen wordt (1 van 3 kliks tijdens een run).
+- Gedaan: SKYLINE, FREEZE en PASS IT laten het inzetveld met rust zolang je typt; bij Enter of klik ernaast wordt het gecontroleerd (1 tot 500, nooit boven saldo). Bewezen in alle drie: 25 en 7.5 blijven staan, 1000 wordt 500.
+- Gedaan: lib/shell.css: tekst binnen een knop vangt geen muis meer af, de knop zelf krijgt de klik (alle 8 speelgoedgames). Bewezen: SKYLINE 10 van 10, FREEZE 4 van 4 en PASS IT 4 van 4 kliks op het bedrag raak.
+- Gedaan: rooktest (keys.html) controleert het leegmaken van het inzetveld in alle 11 games en de klik-regel in SKYLINE, FREEZE en PASS IT.
+- Geen RTP-wijziging (geen engine of uitbetaling aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
+- Idee voor later: CDP-testscript vast in .routine; knoptekst alleen bij verandering herschrijven; codecheck lastreel.
+- Voor Nick: niets

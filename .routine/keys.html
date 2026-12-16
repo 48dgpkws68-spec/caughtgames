@@ -34,6 +34,13 @@ f.onload=async()=>{ const w=f.contentWindow, d=w.document;
   for(const key of [' ','Enter','1','2','3','t','a','p','d']){ const els=scope?[body,scope]:[body]; const a=sig(w);
     for(const el of els) for(let i=0;i<20;i++) press(w,el,key,{repeat:true}); await wait(300); const b=sig(w);
     if(a!==b||key==='d') out.push((a===b?'ok':'FOUT')+' ingehouden '+(key==='d'?'toetsen':key===' '?'Space':key)+(a===b?'':' deed iets: '+a+' -> '+b)) }
+  // inzetveld leegmaken om iets nieuws te typen mag het niet meteen terugzetten op 1 (25 werd 125, 16 dec); daarna weer 10
+  const bet=d.getElementById('bet');
+  if(bet&&!bet.disabled){ bet.focus(); bet.value=''; bet.dispatchEvent(new w.Event('input',{bubbles:true})); await wait(150); const good=bet.value==='';
+    out.push((good?'ok':'FOUT')+' inzetveld leegmaken'+(good?'':' wordt '+bet.value)); bet.value='10'; bet.dispatchEvent(new w.Event('input',{bubbles:true})); bet.dispatchEvent(new w.Event('change',{bubbles:true})); bet.blur(); await wait(100) }
+  // het bedrag in een knop die elk frame ververst mag geen muisdoel zijn, anders gaat de klik verloren (16 dec)
+  const sm=/^(skyline|freeze|passit)$/.test(p)&&d.querySelector('#cash small,#act small');
+  if(sm){ const good=w.getComputedStyle(sm).pointerEvents==='none'; out.push((good?'ok':'FOUT')+' klik op bedrag in knop') }
   // WOBBLE: pijl omhoog kiest een blok, nog een keer het volgende, omlaag weer terug
   if(p==='wobble'){ const S=()=>JSON.stringify(w.__wobble.state.sel); press(w,body,'ArrowUp'); const s1=S(); press(w,body,'ArrowUp'); const s2=S(); press(w,body,'ArrowDown'); const s3=S(), good=s1!=='null'&&s2!==s1&&s3===s1&&!d.getElementById('selPull').disabled;
     out.push((good?'ok':'FOUT')+' pijltjes kiezen blok'+(good?'':' '+[s1,s2,s3])); w.__wobble.select(null) }

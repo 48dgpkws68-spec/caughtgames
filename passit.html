@@ -180,10 +180,10 @@ let lastEl=0, holdEnd=false, hs=-1, lastHs=-2, holdIdx=-1, fizzAcc=0, wantJoin=f
 const me=()=>joined?seats[0]:null;
 const uOf=msg=>F.u(msg);
 const say=s=>{ $('sr').textContent=s };
-function readStake(){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } $('bet').value=v; return v } // never round the stake up past the balance
+function readStake(live){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } if(!live||document.activeElement!==$('bet')) $('bet').value=v; return v } // never round the stake up past the balance; live (button label): leave the field alone while it is being typed in, or clearing it to type 25 gave 125
 $('half').onclick=()=>{ $('bet').value=Math.max(1,Math.round(readStake()/2*100)/100); ui(true) };
 $('dbl').onclick=()=>{ $('bet').value=Math.min(bal,500,readStake()*2); readStake(); ui(true) };
-$('bet').oninput=()=>ui(true);
+$('bet').oninput=()=>ui(true); $('bet').onblur=()=>{ readStake(); ui(true) };
 function rnd(a,b){ return a+Math.random()*(b-a) }
 function botTarget(){ const r=Math.random(); return r<.3?rnd(1.1,1.5):r<.7?rnd(1.5,3):r<.9?rnd(3,8):r<.97?rnd(8,40):1e9 }
 function bot(nm){ return {name:nm,you:false,stake:[1,2,5,5,10,10,20,50,100][Math.floor(Math.random()*9)],target:Math.round(botTarget()*100)/100,react:rnd(150,650),state:'in',out:0} }
@@ -212,13 +212,13 @@ function ui(force){
   bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   let txt, sub, cls='', dis=false, mtxt;
   const m=me();
-  if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake()) } }
+  if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake(true)) } }
   else if(phase==='run'&&m&&m.state==='in'){
     if(canCash()){ txt='CASH OUT!'; sub='×'+fx(mult)+' · '+fmt(stake*mult); cls='hot'; mtxt='CASH '+fmt(stake*mult) }
     else { txt=hs===0?'HOLD ON':W.next===0&&hs<0?'INCOMING!':'WAIT FOR IT'; sub=hs>0?'the bomb is with '+nameOf(hs):'you can cash out while you hold it'; cls='wait'; dis=true }
   }
   else if(phase==='run'&&m){ txt='CASHED'; sub='at ×'+fx(m.out)+' · '+fmt(stake*m.out); dis=true }
-  else if(phase==='run'){ txt=wantJoin?'JOINING NEXT':'JOIN NEXT'; sub=wantJoin?'tap to cancel':'stake '+fmt(readStake()); cls=wantJoin?'joined':'' }
+  else if(phase==='run'){ txt=wantJoin?'JOINING NEXT':'JOIN NEXT'; sub=wantJoin?'tap to cancel':'stake '+fmt(readStake(true)); cls=wantJoin?'joined':'' }
   else { txt='NEXT ROUND'; sub='starting soon'; dis=true }
   const key=txt+sub+cls+dis+bal;
   if(key!==uiKey||force){ uiKey=key;

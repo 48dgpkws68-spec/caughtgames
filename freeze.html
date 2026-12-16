@@ -137,10 +137,10 @@ $('snd').onclick=()=>{ A.unlock(); $('snd').textContent=A.toggle()?'SOUND OFF':'
 /* ---------- state ---------- */
 let bal=1000, phase='bet', phaseT=performance.now(), crash=1, mult=1, joined=false, stake=10, me=null, players=[], hist=[], peekAt=0;
 const say=s=>{ $('sr').textContent=s };
-function readStake(){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } $('bet').value=v; return v } // never round the stake up past the balance
+function readStake(live){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } if(!live||document.activeElement!==$('bet')) $('bet').value=v; return v } // never round the stake up past the balance; live (button label): leave the field alone while it is being typed in, or clearing it to type 25 gave 125
 $('half').onclick=()=>{ $('bet').value=Math.max(1,Math.round(readStake()/2*100)/100); ui() };
 $('dbl').onclick=()=>{ $('bet').value=Math.min(bal,500,readStake()*2); readStake(); ui() };
-$('bet').oninput=()=>ui();
+$('bet').oninput=()=>ui(); $('bet').onblur=()=>{ readStake(); ui() };
 function rnd(a,b){ return a+Math.random()*(b-a) }
 function botTarget(){ const r=Math.random(); return r<.3?rnd(1.15,1.6):r<.7?rnd(1.6,3):r<.9?rnd(3,8):r<.97?rnd(8,40):1e9 }
 function makePlayers(){
@@ -159,9 +159,9 @@ function multUI(cls){ const el=$('mult'); el.textContent=fx(mult)+'×'; el.class
 function ui(){
   bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   const a=$('act'), m=$('mbAct'); let txt, sub, cls='', dis=false;
-  if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake()) } }
+  if(phase==='bet'){ if(joined){ txt='JOINED'; sub='tap to leave · stake '+fmt(stake); cls='joined' } else { txt='JOIN'; sub='stake '+fmt(readStake(true)) } }
   else if(phase==='run'&&me&&me.state==='run'){ txt='FREEZE!'; sub='lock in '+fmt(stake*mult); cls='freeze' }
-  else if(phase==='run'){ txt=joined?'NEXT ROUND':'WATCHING'; sub=me&&me.state==='out'?'you froze at ×'+fx(me.out):'join the next round'; dis=!!(me&&me.state!=='run'); if(!joined&&!me){ txt='JOIN NEXT'; sub='stake '+fmt(readStake()); dis=false } }
+  else if(phase==='run'){ txt=joined?'NEXT ROUND':'WATCHING'; sub=me&&me.state==='out'?'you froze at ×'+fx(me.out):'join the next round'; dis=!!(me&&me.state!=='run'); if(!joined&&!me){ txt='JOIN NEXT'; sub='stake '+fmt(readStake(true)); dis=false } }
   else { txt='NEXT ROUND'; sub='starting soon'; dis=true }
   a.className=cls; a.disabled=dis; a.innerHTML=txt+'<small>'+sub+'</small>'; m.className=cls; m.disabled=dis; m.textContent=txt==='FREEZE!'?'FREEZE '+fmt(stake*mult):txt;
   document.body.classList.toggle('running',!!(phase==='run'&&me&&me.state==='run')||(phase==='bet'&&joined));

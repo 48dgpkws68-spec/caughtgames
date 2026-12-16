@@ -166,10 +166,10 @@ $('snd').onclick=()=>{ A.unlock(); $('snd').textContent=A.toggle()?'SOUND OFF':'
 /* ---------- state ---------- */
 let bal=1000, stake=10, phase='idle', seg=null, segT=0, segX0=0, mult=1, jumps=0, log=[], hist=[], gapI=-1, gapsPassed=0, tickAcc=0, endAt=0, winOpen=null;
 const say=s=>{ $('sr').textContent=s };
-function readStake(){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } $('bet').value=v; return v } // never round the stake up past the balance
+function readStake(live){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } if(!live||document.activeElement!==$('bet')) $('bet').value=v; return v } // never round the stake up past the balance; live (button label): leave the field alone while it is being typed in, or clearing it to type 25 gave 125
 $('half').onclick=()=>{ $('bet').value=Math.max(1,Math.round(readStake()/2*100)/100); ui() };
 $('dbl').onclick=()=>{ $('bet').value=Math.min(bal,500,readStake()*2); readStake(); ui() };
-$('bet').oninput=()=>ui();
+$('bet').oninput=()=>ui(); $('bet').onblur=()=>{ readStake(); ui() };
 const edgeOf=i=>segX0+E.SPEED*(E.gapOpen(i)+E.WINDOW)/1000;
 const edgeIndex=i=>Math.round((edgeOf(i)-L.E0)/L.PERIOD);
 function multUI(cls){ const el=$('mult'); el.textContent=fx(mult)+'×'; el.className=cls||''; $('mbMult').textContent=fx(mult)+'×'; $('bigT').textContent=fx(mult)+'×' }
@@ -178,7 +178,7 @@ function ui(){
   bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   const run=phase==='run', canCash=run&&seg&&E.canAct(seg,mult);
   const c=$('cash'), mc=$('mbCash');
-  if(phase==='idle'||phase==='end'||phase==='fade'){ const s=readStake(); c.className='go'; c.disabled=phase==='end'&&performance.now()-endAt<900; c.innerHTML='RUN<small>stake '+fmt(s)+'</small>'; mc.className='go'; mc.disabled=c.disabled; mc.textContent='RUN '+fmt(s,s%1?2:0) }
+  if(phase==='idle'||phase==='end'||phase==='fade'){ const s=readStake(true); c.className='go'; c.disabled=phase==='end'&&performance.now()-endAt<900; c.innerHTML='RUN<small>stake '+fmt(s)+'</small>'; mc.className='go'; mc.disabled=c.disabled; mc.textContent='RUN '+fmt(s,s%1?2:0) }
   else { c.className=''; c.disabled=!canCash; c.innerHTML='CASH OUT<small>'+(canCash?fmt(stake*mult):phase==='jump'?'in the air…':'from ×1.01')+'</small>'; mc.className=''; mc.disabled=!canCash; mc.textContent=canCash?'CASH '+fmt(stake*mult):'CASH' }
   const open=run&&winOpen&&E.canAct(seg,mult), o=open?E.jumpOdds(mult):null;
   const j=$('jump'); j.disabled=!open; j.classList.toggle('open',!!open); $('mbJump').disabled=!open;
