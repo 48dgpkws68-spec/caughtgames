@@ -15,11 +15,15 @@ FAIL=0
 for p in index battles peek sonar sneak goose freeze wobble skyline passit lastreel squish sonar3d; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$PORT/$p.html")
   [ "$code" != 200 ] && { echo "FOUT $p: HTTP $code"; FAIL=1; continue; }
-  for size in "1440,900:desk" "390,844:mob" "360,780:mob360"; do
+  SIZES=("1440,900:desk" "390,844:mob" "360,780:mob360")
+  # games met how-to-dialoog: extra 360px-shot zonder dialoog, zodat bord en knoppen zelf te beoordelen zijn
+  grep -q "localStorage.getItem('$p-how')" "$p.html" && SIZES+=("360,780:play360")
+  for size in $SIZES; do
     wh=${size%%:*}; tag=${size##*:}
     URL="http://127.0.0.1:$PORT/$p.html"
     # smaller dan 500px kan headless Chrome niet: render dan in een iframe met de echte breedte
     [ "$tag" != desk ] && URL="http://127.0.0.1:$PORT/.routine/frame.html?p=$p&w=${wh%%,*}&h=${wh##*,}"
+    [ "$tag" = play360 ] && URL="$URL&nohow=1"
     for try in 1 2 3; do
       rm -rf "$PROF"; mkdir -p "$PROF"; rm -f "$OUT/$p-$tag.png"
       # virtuele tijd kan vastlopen op pagina's met meerdere game-iframes; derde poging met echte tijd

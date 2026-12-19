@@ -19,7 +19,6 @@
 - Verifier-test SONAR 3D (scratch: rondes in node nabouwen, links door index.html) als vaste test in check.sh; nu los gedraaid.
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
-- check.sh: SONAR-screenshot zonder how-to-dialoog (nu bedekt de dialoog het bord en de knoppen op alle formaten).
 - Auto-cash SKYLINE/PASS IT (28 nov: telt pas na bevestigen) end-to-end testen; alleen FREEZE is headless bewezen.
 - SONAR: replay-pijltjes (4 dec) end-to-end testen met een gespeelde duik in headless.
 - index rekenlab op 360px: histogram (sinds 5 dec grotere labels, om en om) visueel controleren met een echte scroll-screenshot.
@@ -32,3 +31,5 @@
 - SKYLINE/FREEZE/PASS IT: knoptekst alleen herschrijven als hij verandert (PASS IT doet dat al), scheelt werk per frame.
 - Echte muis- en toetsinvoer via CDP (python, alleen stdlib, 16 dec in de scratchpad) als vast testscript in .routine zetten; daarmee kunnen de open e2e-punten (auto-veld, SONAR replay, PEEK! bet) afgewerkt worden.
 - Codecheck lastreel grondig (aan de beurt na skyline, 16 dec).
+- play360-shots (19 dec) per nacht ook bekijken; SONAR en PEEK! hebben er geen als ze geen <slug>-how sleutel gebruiken, nalopen.
+- Inzetveld 360px met 499.99/1000 meten (19 dec iframe-meting via --dump-dom gaf geen uitvoer; via frame.html-param proberen).

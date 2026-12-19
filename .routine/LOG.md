@@ -435,3 +435,10 @@
 - Geen RTP-wijziging (geen engine of uitbetaling aangeraakt). Eindrun rooktest: 81 ok, 0 fouten.
 - Idee voor later: CDP-testscript vast in .routine; knoptekst alleen bij verandering herschrijven; codecheck lastreel.
 - Voor Nick: niets
+
+## 2026-12-19
+- Gevonden: rooktest basislijn alles ok; codecheck LAST REEL (spin, double-keuze, aftelling, uitbetaling) in orde. Alle screenshots tonen de how-to-dialoog, dus bord en knoppen waren niet te beoordelen.
+- Gedaan: check.sh maakt voor elke game met how-to-dialoog een extra 360px-shot zonder dialoog (<game>-play360.png, frame.html?nohow=1 zet de how-sleutel). Backlogpunt. 10 games, screenshots netjes (SKYLINE en LAST REEL bekeken). Alleen de rooktest gewijzigd, site ongemoeid.
+- Geen RTP-wijziging. Eindrun rooktest: alles ok.
+- Idee voor later: inzetveld 360px met grote bedragen meten; play360 ook voor desktop; codecheck squish.
+- Voor Nick: niets
