@@ -442,3 +442,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: alles ok.
 - Idee voor later: inzetveld 360px met grote bedragen meten; play360 ook voor desktop; codecheck squish.
 - Voor Nick: niets
+
+## 2026-12-20
+- Gevonden: rooktest basislijn alles ok, play360-screenshot SQUISH JAR netjes. Codecheck SQUISH JAR: inzet, auto, uitbetaling en verifier in orde; wel bleef de game voorgoed op busy (inzet weg, knoppen dood) als de 3D-animatie halverwege een fout gooide.
+- Gedaan: SQUISH JAR bepaalt de uitkomst vóór de animatie en rekent de ronde altijd af, ook als W.clear/W.play/de rush een fout gooit (rush-weergave wordt dan opgeruimd). Uitkomst en RNG-volgorde ongewijzigd. Foutpad zelf niet geforceerd getest.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: zelfde afrekening-bij-animatiefout in de andere 3D-games nalopen; testhook die een animatiefout forceert; inzetveld 360px met 1000.
+- Voor Nick: niets

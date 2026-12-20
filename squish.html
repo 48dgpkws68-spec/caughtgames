@@ -273,12 +273,14 @@ async function spin(){
   stake=readStake(); if(bal<stake){ stake=Math.floor(bal*100)/100; $('bet').value=stake }
   bal-=stake; busy=true; phase='base'; run=0; hideBanner(); fairUI(); ui();
   $('state').textContent='DROPPING · STAKE '+fmt(stake); multUI(''); $('win').innerHTML='watch the jar';
-  if(W.hasBlobs()) sClear();
-  await W.clear();
   const round=E.playRound(m=>F.u(m),true);
   cur={round,stake};
-  await W.play(round.base,spd);
-  if(round.rush) await playRush(round);
+  try{ // the outcome is fixed above; a failing animation must never keep the stake or lock the game
+    if(W.hasBlobs()) sClear();
+    await W.clear();
+    await W.play(round.base,spd);
+    if(round.rush) await playRush(round);
+  }catch(err){ console.warn('squish animation failed, settling the round',err); try{ $('hud').hidden=true; music.stop(); W.setRush(false); document.body.classList.remove('rush') }catch(_){} }
   // settle: celebrate only a total above the stake
   const win=Math.round(stake*round.win*100)/100; bal+=win; run=round.win; phase='idle';
   const what=round.rush?'GOLD RUSH round':'spin';
