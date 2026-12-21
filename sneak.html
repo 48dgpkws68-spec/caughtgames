@@ -333,7 +333,8 @@ $('howBtn').onclick=openHow; $('go').onclick=e=>{ closeHow(e.detail===0); au() }
 let W=null;
 try{
   const { createWorld } = await import('./sneak/world.js');
-  W=await createWorld($('view'),{ rows:ROWS, onPick:c=>pickCol(c), onHover:c=>{ picks.forEach((b,i)=>b.classList.toggle('hl',c>=0&&layouts&&layouts[row+1]?.[c]===i)) } });
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(await createWorld($('view'),{ rows:ROWS, onPick:c=>pickCol(c), onHover:c=>{ picks.forEach((b,i)=>b.classList.toggle('hl',c>=0&&layouts&&layouts[row+1]?.[c]===i)) } }),'sneak');
   W.place();
 }catch(err){ console.error(err); const nop=async()=>{}; W={setRows(){},showNext(){},hover(){},plate(){},moveTo:nop,caught:nop,escape:nop,reset:nop,place(){}}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:800 18px Unbounded,sans-serif;color:var(--fg)">3D could not start</b><p>This browser blocks WebGL. You can still play with the buttons on the right.</p></div></div>') }
 newRound();

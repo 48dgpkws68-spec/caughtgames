@@ -197,7 +197,8 @@ $('go').onclick=e=>{ closeHow(e.detail===0); A.unlock() };
 let W=null;
 try{
   const { createWorld } = await import('./wobble/world.js');
-  W=createWorld($('view'),{ onSelect:s=>select(s) });
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(createWorld($('view'),{ onSelect:s=>select(s) }),'wobble');
   W.build(tower);
   const follow=()=>{ const lab=$('lab'); if(!lab.hidden&&sel){ const p=W.anchor(sel); if(p) lab.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-100%)' } requestAnimationFrame(follow) }; follow();
 }catch(err){ console.error(err); const nop=async()=>{}; W={build(){},select(){},hint(){},anchor(){return null},rotate(){},face(){},pull:nop,rebuild:nop}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:24px var(--display)">3D could not start</b><p>This browser blocks WebGL. You can still play with the SAFEST and BOLDEST buttons.</p></div></div>') }

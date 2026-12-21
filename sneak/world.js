@@ -357,6 +357,7 @@ export async function createWorld(canvas, opts) {
   const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(1, 1, 1), tmpP = new THREE.Vector3();
   function loop() {
     if (!running) return;
+    raf = requestAnimationFrame(loop); // first, so one failing frame does not stop the loop
     const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
     thief.update(dt, t);
     const tp = thief.root.position;
@@ -399,7 +400,6 @@ export async function createWorld(canvas, opts) {
     }
     frameCam(dt);
     composer.render(dt);
-    raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
 
@@ -427,7 +427,7 @@ export async function createWorld(canvas, opts) {
       search.intensity = 55; shake = 0.25;
       cage.visible = true; cage.position.set(xOf(c), 7, zOf(r));
       const t0 = performance.now();
-      await new Promise((res) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 380)); cage.position.y = 7 * (1 - k * k) + 0.16; if (k < 1) requestAnimationFrame(step); else { shake = 0.35; res(); } }; step(); });
+      await new Promise((res, rej) => { const step = () => { try { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 380)); cage.position.y = 7 * (1 - k * k) + 0.16; if (k < 1) requestAnimationFrame(step); else { shake = 0.35; res(); } } catch (err) { rej(err); } }; step(); });
       for (let cc = 0; cc < 3; cc++) if (cc !== c) plates[r][cc].state = rowSafe[cc] ? 'wouldSafe' : 'wouldCaught';
       await wait(1500);
     },
@@ -442,18 +442,18 @@ export async function createWorld(canvas, opts) {
       rope.visible = true; rope.position.set(thief.root.position.x, thief.root.position.y + 7.5, thief.root.position.z);
       await wait(450);
       const from = thief.root.position.clone(), t0 = performance.now(), dur = reduce ? 150 : 1300;
-      await new Promise((res) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / dur), e = k * k; thief.root.position.set(from.x, from.y + e * 10, from.z); rope.position.y = thief.root.position.y + 7.5; thief.inner.rotation.y += 0.15; if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
+      await new Promise((res, rej) => { const step = () => { try { const k = Math.min(1, (performance.now() - t0) / dur), e = k * k; thief.root.position.set(from.x, from.y + e * 10, from.z); rope.position.y = thief.root.position.y + 7.5; thief.inner.rotation.y += 0.15; if (k < 1) requestAnimationFrame(step); else res(); } catch (err) { rej(err); } }; step(); });
       rope.visible = false; void p;
       await wait(400);
     },
     async reset() {
       alarm = 0; search.intensity = 0; showNext(0, null); lastRow = 0;
-      if (cage.visible) { const y0 = cage.position.y, t0 = performance.now(); await new Promise((res) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 500)); cage.position.y = y0 + k * k * 9; thief.root.position.y = cage.position.y; if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); cage.visible = false; }
+      if (cage.visible) { const y0 = cage.position.y, t0 = performance.now(); await new Promise((res, rej) => { const step = () => { try { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 500)); cage.position.y = y0 + k * k * 9; thief.root.position.y = cage.position.y; if (k < 1) requestAnimationFrame(step); else res(); } catch (err) { rej(err); } }; step(); }); cage.visible = false; }
       for (let r = 1; r <= ROWS; r++) for (let c = 0; c < 3; c++) plates[r][c].state = null;
       diamond.visible = true;
       thief.root.position.set(0, 9, 0.2); thief.mood('idle'); setHalo(-1);
       const t0 = performance.now();
-      await new Promise((res) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 700)), e = 1 - Math.pow(1 - k, 3); thief.root.position.y = 9 * (1 - e) + 0.16; if (k < 1) requestAnimationFrame(step); else { thief.mood('scared'); setTimeout(() => thief.mood('idle'), 120); res(); } }; step(); });
+      await new Promise((res, rej) => { const step = () => { try { const k = Math.min(1, (performance.now() - t0) / (reduce ? 100 : 700)), e = 1 - Math.pow(1 - k, 3); thief.root.position.y = 9 * (1 - e) + 0.16; if (k < 1) requestAnimationFrame(step); else { thief.mood('scared'); setTimeout(() => thief.mood('idle'), 120); res(); } } catch (err) { rej(err); } }; step(); });
       coinParts = []; coins.count = 0;
     },
     place() { thief.root.position.set(0, 0.16, 0.2); },

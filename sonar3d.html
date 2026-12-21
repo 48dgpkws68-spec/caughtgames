@@ -49,7 +49,7 @@
 .choice.ping{--c:var(--warm)}
 .choice.ping.arm{background:color-mix(in srgb,var(--warm) 25%,#fff)}
 .choice .dots{display:flex;gap:4px;justify-content:flex-end}.choice .dots i{width:11px;height:11px;border-radius:50%;background:var(--warm);border:2px solid var(--ink)}.choice .dots i.u{background:#e6e1ef}
-.depth{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.depth{grid-column:1/-1;display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
 .depth i{width:10px;height:10px;border-radius:3px;background:rgba(29,22,64,.12);transition:background .3s}
 .depth i.on{background:var(--accent)}.depth i.free{background:#5fe0c4}
 #cash.new{background:#5fe0c4}
@@ -326,9 +326,10 @@ let W=null, hover=-1, lastHov=0;
 const getUi=()=>({phase,pingArm,busy,mineArm:(performance.now()-mineArmT<3000)?mineArm:-1,kb,kbOn});
 try{
   const { createWorld } = await import('./sonar3d/world.js');
-  W=createWorld($('view'),{ labels:$('labels'), getTiles:()=>tiles, getUi,
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(createWorld($('view'),{ labels:$('labels'), getTiles:()=>tiles, getUi,
     onPick:i=>{ kbOn=false; dive(i) },
-    onHover:i=>{ hover=i; const t=performance.now(); if(i>=0&&tiles[i]&&!tiles[i].rev&&(phase==='run'||phase==='idle')&&t-lastHov>60){ lastHov=t; sHover() } } });
+    onHover:i=>{ hover=i; const t=performance.now(); if(i>=0&&tiles[i]&&!tiles[i].rev&&(phase==='run'||phase==='idle')&&t-lastHov>60){ lastHov=t; sHover() } } }),'sonar3d');
 }catch(err){
   console.error(err);
   $('view').style.display='none'; $('pingFab').style.zIndex=5;

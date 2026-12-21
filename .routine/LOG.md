@@ -449,3 +449,12 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: zelfde afrekening-bij-animatiefout in de andere 3D-games nalopen; testhook die een animatiefout forceert; inzetveld 360px met 1000.
 - Voor Nick: niets
+
+## 2026-12-21
+- Gevonden: rooktest basislijn 90 ok, 1 fout: PASS IT (toetsen), vermoedelijk vals alarm (Enter in de korte eindfase tussen twee rondes telt niet). SONAR 3D op 360px: "tap any clam to start" brak in vijf regels van één woord. Codecheck: in SONAR 3D, WOBBLE, GOOSE 63 en SNEAK liet een fout in een 3D-animatie de ronde vastlopen (inzet weg, knoppen dood).
+- Gedaan: nieuw lib/guard.js om de 3D-wereld van die vier games: een animatiefout wordt gelogd en de ronde loopt gewoon door. tween (lib/stage.js) en de SNEAK-animaties melden een fout nu in plaats van eeuwig te wachten; de renderloop overleeft één mislukt frame. Bewezen met willekeurig geforceerde fouten (53 tot 255 per game): geen van de vier bleef hangen; WOBBLE zonder de beveiliging wel.
+- Gedaan: SONAR 3D mobiel: voortgangsbalkje krijgt een eigen volle rij, tekst staat weer op één regel (screenshot bekeken).
+- Gedaan: rooktest: controletoets in FREEZE, PASS IT en PEEK! krijgt tot 3 pogingen, tijdbudget toetsentest 60 s.
+- Geen RTP-wijziging (geen engine, kans of uitbetaling aangeraakt). Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: guard.js in de overige 3D-games; foutentest vast in .routine.
+- Voor Nick: niets

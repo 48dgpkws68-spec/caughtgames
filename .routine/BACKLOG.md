@@ -33,4 +33,5 @@
 - Codecheck lastreel grondig (aan de beurt na skyline, 16 dec).
 - play360-shots (19 dec) per nacht ook bekijken; SONAR en PEEK! hebben er geen als ze geen <slug>-how sleutel gebruiken, nalopen.
 - Inzetveld 360px met 499.99/1000 meten (19 dec iframe-meting via --dump-dom gaf geen uitvoer; via frame.html-param proberen).
-- Andere 3D-games (SONAR 3D, WOBBLE, GOOSE, SNEAK) nalopen: rondt een ronde af als de animatie een fout gooit? (SQUISH JAR 20 dec gefixt)
+- lib/guard.js (21 dec) ook gebruiken in LAST REEL, SKYLINE, FREEZE, PASS IT en SQUISH JAR (daar nu niet of anders bewaakt).
+- Foutentest animaties (21 dec los in de scratchpad: kopie met willekeurig geforceerde fouten in guard.js en tween, rAF via setTimeout) als vast script in .routine zetten.
