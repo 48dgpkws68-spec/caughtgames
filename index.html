@@ -1224,7 +1224,7 @@ const CODE=[['c','// 1. Launch PEEK! for a player\n'],['k','const '],['','game =
   new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ run(); o.disconnect() } },{threshold:.3}).observe(el);
 })();
 
-/* ---------- contact form (FormSubmit) ---------- */
+/* ---------- contact form: own receiver plus FormSubmit, one success is enough ---------- */
 if(new URLSearchParams(location.search).get('interest')==='battles') $('fi').value='1v1 Battles';
 $('form').addEventListener('submit',async e=>{
   e.preventDefault(); const f=e.target, msg=$('fmsg');
@@ -1232,10 +1232,14 @@ $('form').addEventListener('submit',async e=>{
   if(f.elements._honey&&f.elements._honey.value) return; // bots: stay silent, never lock the button
   const sb=f.querySelector('button[type=submit]'); if(sb.disabled) return; sb.disabled=true; msg.style.color='var(--muted)'; msg.textContent='Sending...';
   const data=Object.fromEntries(new FormData(f)); data._subject='Caught Games demo request: '+data.company; data._template='table';
-  try{ const r=await fetch('https://formsubmit.co/ajax/nick@caughtgames.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    // FormSubmit answers 200 with success "false" when the address is not activated yet: never show a false "thanks"
-    if(!r.ok||String(j.success)!=='true') throw 0;
+  const own=()=>fetch('https://formulier.1v1battles.com/sn/caughtgames',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams({formulier:'Demo request',name:data.name,company:data.company,email:data.email,interest:data.interest,message:data.message})})
+    .then(r=>r.json().then(j=>r.ok&&String(j.success)==='true')).catch(()=>false);
+  // FormSubmit answers 200 with success "false" when the address is not activated yet: never show a false "thanks"
+  const fs=()=>fetch('https://formsubmit.co/ajax/nick@caughtgames.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    .then(r=>r.json().then(j=>r.ok&&String(j.success)==='true')).catch(()=>false);
+  try{ const [eigen,formsubmit]=await Promise.all([own(),fs()]);
+    try{ window.umami&&umami.track('formulier-verzonden',{eigen:eigen?'ja':'nee',formsubmit:formsubmit?'ja':'nee'}) }catch(_){}
+    if(!eigen&&!formsubmit) throw 0;
     msg.style.color='var(--mint)'; msg.textContent='Thanks. We will be in touch within one business day.'; f.reset();
   }catch(_){ msg.style.color='var(--pink)'; msg.innerHTML='Sending failed. Please email us directly at <a href="mailto:nick@caughtgames.com?subject=Caught%20Games" style="color:inherit">nick@caughtgames.com</a>.' }
   finally{ sb.disabled=false }
