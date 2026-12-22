@@ -35,3 +35,4 @@
 - Inzetveld 360px met 499.99/1000 meten (19 dec iframe-meting via --dump-dom gaf geen uitvoer; via frame.html-param proberen).
 - lib/guard.js (21 dec) ook gebruiken in LAST REEL, SKYLINE, FREEZE, PASS IT en SQUISH JAR (daar nu niet of anders bewaakt).
 - Foutentest animaties (21 dec los in de scratchpad: kopie met willekeurig geforceerde fouten in guard.js en tween, rAF via setTimeout) als vast script in .routine zetten.
+- check.sh: foutentest met geforceerde animatiefouten voor alle 8 games met guard.js (goose, sneak, sonar3d, wobble, freeze, skyline, passit, lastreel).
