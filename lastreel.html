@@ -493,7 +493,8 @@ const start=[3,9,14,6,11];
 try{ await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'),document.fonts.load('900 20px Nunito'),document.fonts.load('800 20px Nunito')]),wait(2500)]) }catch(e){}
 try{
   const { createWorld } = await import('./lastreel/world.js');
-  W=createWorld($('view'),{ strips:E.STRIPS, lines:E.LINES, onTick:(r,v)=>{ if(r===4&&(phase==='offer'||phase==='landing'||phase==='bonus')) sTick() }, onButton:n=>{ if(n==='spin'){ if(phase==='offer') doLand(); else spin() } else if(n==='double') doDouble() } });
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(createWorld($('view'),{ strips:E.STRIPS, lines:E.LINES, onTick:(r,v)=>{ if(r===4&&(phase==='offer'||phase==='landing'||phase==='bonus')) sTick() }, onButton:n=>{ if(n==='spin'){ if(phase==='offer') doLand(); else spin() } else if(n==='double') doDouble() } }),'lastreel');
   W.setStops(start);
   try{ thumbs=W.kit.thumbs(96) }catch(e){ thumbs=null }
 }catch(err){

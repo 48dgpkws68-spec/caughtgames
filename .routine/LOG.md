@@ -458,3 +458,10 @@
 - Geen RTP-wijziging (geen engine, kans of uitbetaling aangeraakt). Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: guard.js in de overige 3D-games; foutentest vast in .routine.
 - Voor Nick: niets
+
+## 2026-12-22
+- Gevonden: rooktest basislijn 91 ok, 0 fouten, screenshots netjes (LAST REEL play360 bekeken). Codecheck 3D-aanroepen: FREEZE, SKYLINE, PASS IT en LAST REEL hadden nog geen beveiliging tegen een animatiefout (ronde kon vastlopen, zoals 21 dec in de andere vier).
+- Gedaan: lib/guard.js om de 3D-wereld van FREEZE, SKYLINE, PASS IT en LAST REEL. Alleen W.edgeX (pure rekensom) en W.buttons gebruiken een returnwaarde; die blijven ongewijzigd. Foutpad niet geforceerd getest.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: foutentest (geforceerde animatiefouten) vast in check.sh voor alle 8 guard-games; codecheck peek.
+- Voor Nick: niets

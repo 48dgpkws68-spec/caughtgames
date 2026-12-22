@@ -310,7 +310,8 @@ function loop(now){
 let W=null;
 try{
   const { createWorld } = await import('./skyline/world.js');
-  W=createWorld($('view'),{ engine:E, onStep:()=>{ if(phase==='run') sStep() }, onPlank:sPlank, onLand:sLand, onBonk:sBonk, onFall:sFall });
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(createWorld($('view'),{ engine:E, onStep:()=>{ if(phase==='run') sStep() }, onPlank:sPlank, onLand:sLand, onBonk:sBonk, onFall:sFall }),'skyline');
 }catch(err){ console.error(err); const nop=async()=>{}; W={reset(){},run(){},ring(){},jump:nop,cash(){},caught:nop,pop(){},edgeX:n=>L.E0+n*L.PERIOD}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:24px var(--display)">3D could not start</b><p>This browser blocks WebGL. The run still works with the RUN, JUMP and CASH OUT buttons.</p></div></div>') }
 fairUI(); ui(); requestAnimationFrame(loop);
 let seen=false; try{ seen=localStorage.getItem('skyline-how')==='1' }catch(e){} if(!seen&&!embed) openHow();

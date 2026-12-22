@@ -392,7 +392,8 @@ function loop(now){
 let W=null;
 try{
   const { createWorld } = await import('./passit/world.js');
-  W=createWorld($('view'),{});
+  const { guard } = await import('./lib/guard.js'); // a failing animation never keeps the stake or locks the game
+  W=guard(createWorld($('view'),{}),'passit');
 }catch(err){ console.error(err); const nop=async()=>{}; let nx=-1, rr=[], tt=0; W={seats(){},ready(){},light(){},setRoute(r){ rr=r },setTime(ms){ tt=ms },get holder(){ return -1 },get next(){ const i=E.holderAt(rr,tt); if(i>=0) return -1; for(const r of rr) if(r.t0>tt) return r.seat; return -1 },tag(){},cashed(){},explode:nop,burnOut:nop}; $('stage').insertAdjacentHTML('beforeend','<div class="nogl"><div><b style="font:24px var(--display)">3D could not start</b><p>This browser blocks WebGL. The round still runs with the buttons: watch the status line, CASH OUT lights up when the bomb is yours.</p></div></div>') }
 toBet(); requestAnimationFrame(loop);
 let seen=false; try{ seen=localStorage.getItem('passit-how')==='1' }catch(e){} if(!seen&&!embed) openHow();
