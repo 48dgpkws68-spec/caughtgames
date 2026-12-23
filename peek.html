@@ -512,8 +512,9 @@ $('act').onclick=()=>{ audio();
   renderPlayers(); updateBtn();
 };
 $('quick').onclick=e=>{ const v=e.target.dataset.v; if(v) $('bet').value=v };
-$('half').onclick=()=>{$('bet').value=Math.max(1,Math.floor(+$('bet').value/2))||1};
-$('dbl').onclick=()=>{$('bet').value=Math.min(Math.floor(bal),Math.floor(+$('bet').value*2))||1};
+// halveren/verdubbelen houdt centen (7.50 -> 3.75), nooit onder 1 of boven het saldo
+$('half').onclick=()=>{$('bet').value=Math.max(1,Math.floor(+$('bet').value*50)/100)||1};
+$('dbl').onclick=()=>{$('bet').value=Math.max(1,Math.min(Math.floor(bal*100)/100,Math.floor(+$('bet').value*200)/100))||1};
 // stake of auto cash-out typen + Enter = inzetten; met een lopende inzet alleen bevestigen (nooit per ongeluk annuleren of uitcashen)
 ['bet','auto'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); if(id==='auto') e.target.dispatchEvent(new Event('change')); if(!(phase==='run'&&myBet&&!myBet.out)&&!queued) $('act').click(); else e.target.blur() } }));
 $('auto').addEventListener('change',()=>{ const a=+$('auto').value; $('auto').value=!(a>0)?0:Math.min(MAXM,Math.max(1.01,Math.round(a*100)/100)); armAuto() }); // 0 = uit, anders 1.01 tot 10.000

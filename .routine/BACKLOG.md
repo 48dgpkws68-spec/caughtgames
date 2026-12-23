@@ -36,3 +36,4 @@
 - lib/guard.js (21 dec) ook gebruiken in LAST REEL, SKYLINE, FREEZE, PASS IT en SQUISH JAR (daar nu niet of anders bewaakt).
 - Foutentest animaties (21 dec los in de scratchpad: kopie met willekeurig geforceerde fouten in guard.js en tween, rAF via setTimeout) als vast script in .routine zetten.
 - check.sh: foutentest met geforceerde animatiefouten voor alle 8 games met guard.js (goose, sneak, sonar3d, wobble, freeze, skyline, passit, lastreel).
+- Toetsentest: ½/2× houden centen in alle games (PEEK! 23 dec gelijkgetrokken).

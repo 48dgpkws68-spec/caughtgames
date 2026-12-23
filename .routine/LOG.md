@@ -465,3 +465,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: foutentest (geforceerde animatiefouten) vast in check.sh voor alle 8 guard-games; codecheck peek.
 - Voor Nick: niets
+
+## 2026-12-23
+- Gevonden: rooktest basislijn 91 ok, 0 fouten, PEEK! mob360 netjes. Codecheck PEEK!/Vault (ronde, cash-out, auto, verify) in orde; wel gooiden de ½- en 2×-knoppen de centen weg (7.50 halveren gaf 3 in plaats van 3.75), anders dan in alle andere games.
+- Gedaan: PEEK!/Vault ½ en 2× rekenen in centen (minimaal 1, nooit boven saldo), gelijk aan de speelgoedgames.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: ½/2× met centen opnemen in de toetsentest; codecheck sonar.
+- Voor Nick: niets
