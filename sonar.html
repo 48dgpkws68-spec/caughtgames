@@ -313,7 +313,7 @@ function newBoard(){ dbId++; resetTiles(); revealed=new Map(); pings=new Map(); 
   $('debrief').classList.remove('on'); $('hint').style.display=''; redTint=0; flash=0; parts.length=0; rips.length=0; $('state').textContent='READY TO DIVE'; $('state').style.color=''; multUI(''); actUI(); sweepBoost=1 }
 function start(){ if(bal<1){ bal=1000; setBal(); toast('Out of play money. Balance topped up to <b>1,000</b>.') } stake=readStake(); if(bal<stake||stake<=0){ toast('Not enough play money for this stake.'); return false } bal-=stake; setBal(); mines=layMines(M); phase='run'; fairUI(); $('state').textContent='DIVING · '+M+' MINES'; return true }
 function dive(i){
-  if(phase==='done'||phase==='bust'){ newBoard() }
+  if(phase==='done'||phase==='bust'){ if(performance.now()-endT<500) return; newBoard() } // dubbeltik na het einde mag het resultaat niet wegvegen
   if(tiles[i].rev) return;
   au();
   if(pingArm){ doPing(i); return }

@@ -472,3 +472,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: ½/2× met centen opnemen in de toetsentest; codecheck sonar.
 - Voor Nick: niets
+
+## 2026-12-24
+- Gevonden: rooktest basislijn 91 ok, 0 fouten. Codecheck SONAR: een snelle tweede tik op een tegel na mijn of cash-out veegde het resultaat meteen weg en startte een nieuwe duik met inzet (alleen de DIVE-knop had de 0,5 s wachttijd). Op 360px valt een kopknop half onder "Caught Games".
+- Gedaan: SONAR tegeltik na rondeeinde krijgt dezelfde 0,5 s wachttijd als de DIVE-knop, zodat een dubbeltik geen ongewilde inzet plaatst.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: kopbalk SONAR 360px; zelfde dubbeltik in SONAR 3D/SNEAK; codecheck sneak.
+- Voor Nick: niets

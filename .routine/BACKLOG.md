@@ -37,3 +37,5 @@
 - Foutentest animaties (21 dec los in de scratchpad: kopie met willekeurig geforceerde fouten in guard.js en tween, rAF via setTimeout) als vast script in .routine zetten.
 - check.sh: foutentest met geforceerde animatiefouten voor alle 8 games met guard.js (goose, sneak, sonar3d, wobble, freeze, skyline, passit, lastreel).
 - Toetsentest: ½/2× houden centen in alle games (PEEK! 23 dec gelijkgetrokken).
+- SONAR 360px: in de kopbalk valt een knop (naast HOW) half onder "Caught Games" (24 dec screenshot sonar-play360).
+- Tik-op-tegel direct na rondeeinde (24 dec SONAR gefixt) ook nalopen in SONAR 3D en SNEAK.
