@@ -39,3 +39,5 @@
 - Toetsentest: ½/2× houden centen in alle games (PEEK! 23 dec gelijkgetrokken).
 - SONAR 360px: in de kopbalk valt een knop (naast HOW) half onder "Caught Games" (24 dec screenshot sonar-play360).
 - Tik-op-tegel direct na rondeeinde (24 dec SONAR gefixt) ook nalopen in SONAR 3D en SNEAK.
+- 360px: vaste Caught Games-terugknop mag in geen enkele game kopknoppen bedekken (SONAR 25 dec gefixt).
+- check.sh: optie om één game te testen (volledige run duurt ~25 min).

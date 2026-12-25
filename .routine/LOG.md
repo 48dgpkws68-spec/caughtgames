@@ -479,3 +479,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: kopbalk SONAR 360px; zelfde dubbeltik in SONAR 3D/SNEAK; codecheck sneak.
 - Voor Nick: niets
+
+## 2026-12-25
+- Gevonden: op 360px lag de vaste "Caught Games"-knop over de kopknoppen van SONAR (HOW, FAIR, SOUND bijna onzichtbaar). Codecheck SNEAK en SONAR 3D op dubbeltik na rondeeinde: beide al in orde (SNEAK busy tot na reset, SONAR 3D 1,2 s wachttijd). Eerste eindrun: PASS IT (toetsen) vals alarm, herhaalde run schoon.
+- Gedaan: SONAR mobiel: kopknoppen op een eigen rij onder het logo, naast de vaste terugknop (zoals SONAR 3D). Screenshot play360 bekeken.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: andere games op 360px nalopen op dezelfde terugknop-overlap; PASS IT toetsentest nog robuuster; check.sh per game kunnen draaien.
+- Voor Nick: niets
