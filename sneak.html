@@ -312,7 +312,7 @@ async function pickCol(c){
 function pickKind(k){ const c=colOf(k); if(c>=0) pickCol(c) }
 async function cashOut(auto=false){
   if(phase!=='run'||first||(busy&&!auto)) return;
-  busy=true; phase='over'; clearTimeout(beat); const win=stake*mult, isMax=mult>=E.MAX_WIN||row>=ROWS; bal=Math.round((bal+win)*100)/100; ui(); // balance in whole cents (rounded, not cut: no RTP effect)
+  busy=true; phase='over'; clearTimeout(beat); const win=Math.round(stake*mult*100)/100, isMax=mult>=E.MAX_WIN||row>=ROWS; bal=Math.round((bal+win)*100)/100; ui(); // balance in whole cents (rounded, not cut: no RTP effect)
   sCash(); banner(isMax&&mult>=E.MAX_WIN?'MAX WIN':isMax?'DIAMOND!':'ESCAPED','×'+fx(mult)+' · won '+fmt(win),'good');
   $('state').textContent='ESCAPED WITH THE LOOT'; $('state').style.color='var(--gold)'; $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won');
   await W.escape(isMax); chip(mult,true); rotateSeed(steps,mult); await wait(500); hideBanner(); busy=false; await W.reset(); newRound();

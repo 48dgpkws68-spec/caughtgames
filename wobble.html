@@ -173,7 +173,7 @@ async function pull(o){
 }
 async function cashOut(auto=false){
   if(phase!=='run'||first||(busy&&!auto)) return;
-  busy=true; phase='over'; const win=stake*mult; bal+=win; ui(); sWin();
+  busy=true; phase='over'; const win=Math.round(stake*mult*100)/100; bal+=win; ui(); sWin();
   banner(mult>=E.MAX_WIN?'MAX WIN!':'STILL STANDING!','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent='CASHED OUT'; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
   chip(mult,true); end(mult); await wait(1600); hideBanner(); await newTower();
 }

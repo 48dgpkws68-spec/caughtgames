@@ -202,13 +202,13 @@ async function throwDice(d){
 }
 async function finish(isMax){
   busy=true; phase='over'; if(!charged) mult*=E.RTP;
-  const win=stake*mult; bal=Math.round((bal+win)*100)/100; ui(); sWin();
+  const win=Math.round(stake*mult*100)/100; bal=Math.round((bal+win)*100)/100; ui(); sWin();
   banner(isMax&&mult>=E.MAX_WIN?'MAX WIN!':'GOLDEN GOOSE!','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent=pos===E.LAST?'SQUARE 63 REACHED':'MAX WIN ON SQUARE '+pos; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
   await W.finish(); chip(mult,true); end(mult); await wait(500); hideBanner(); busy=false; await W.reset(); newRound();
 }
 async function cashOut(){
   if(phase!=='run'||!charged||busy) return;
-  busy=true; phase='over'; const win=stake*mult; bal=Math.round((bal+win)*100)/100; ui(); sWin();
+  busy=true; phase='over'; const win=Math.round(stake*mult*100)/100; bal=Math.round((bal+win)*100)/100; ui(); sWin();
   banner('CASHED OUT','×'+fx(mult)+' · won '+fmt(win),'good'); $('state').textContent='CASHED OUT ON SQUARE '+pos; multUI('won'); $('win').innerHTML='won <b>'+fmt(win)+'</b>';
   await W.cash(); chip(mult,true); end(mult); await wait(400); hideBanner(); busy=false; await W.reset(); newRound();
 }

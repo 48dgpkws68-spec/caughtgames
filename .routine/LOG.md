@@ -486,3 +486,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: andere games op 360px nalopen op dezelfde terugknop-overlap; PASS IT toetsentest nog robuuster; check.sh per game kunnen draaien.
 - Voor Nick: niets
+
+## 2026-12-26
+- Gevonden: rooktest basislijn 91 ok, 0 fouten; play360-shots netjes. Terugknop-overlap zoals SONAR komt in de andere games niet voor (daar verborgen op mobiel). ½/2× houden overal centen. WOBBLE: tik na rondeeinde is in orde (phase over tot de nieuwe toren klaar is). Wel: FREEZE, WOBBLE, SKYLINE, PASS IT, GOOSE 63 en SNEAK telden de winst onafgerond bij het saldo op (stake × mult), waardoor saldo en getoonde winst na veel rondes een cent uit elkaar konden lopen.
+- Gedaan: winst in die zes games afgerond op centen, gelijk aan SONAR, SONAR 3D en SQUISH JAR. Sim (500.000 rondes per inzet): RTP-effect onder 0,001%.
+- Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: saldo-centen in LAST REEL/SQUISH nalopen; ½/2× met bal<1 (½ geeft 1 boven saldo); codecheck goose.
+- Voor Nick: niets

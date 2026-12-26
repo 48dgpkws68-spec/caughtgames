@@ -15,7 +15,6 @@
 - PASS IT: bij terugkeer uit een verborgen tabblad in de eindfase kan de explosie-animatie nog doorlopen in de nieuwe ronde (cosmetisch).
 - SONAR 3D: eerste pijltoets na muisgebruik (21 nov) end-to-end testen; headless geeft de 3D-hover geen tegel.
 - SQUISH JAR: max-win-pad (rush banner en HUD na de cap, 22 nov) end-to-end testen met een testhook die een capped ronde nabootst; echte capped rondes zijn te zeldzaam.
-- WOBBLE nalopen op een tik vlak na het rondeeinde die de onthulling wist (SONAR 3D 23 nov gefixt; SNEAK 28 nov nagelopen: in orde, busy tot na de reset).
 - Verifier-test SONAR 3D (scratch: rondes in node nabouwen, links door index.html) als vaste test in check.sh; nu los gedraaid.
 - index: statische startwaarden van rekenlab/teller in de HTML bij elke wijziging van de standaard (rCash=30) meenemen (24 nov gelijkgetrokken: 4.01× / 24.2%).
 - SONAR 3D en andere games: dubbelklik op CASH OUT / ingehouden Enter mag het resultaat niet wegvegen (SONAR 27 nov gefixt met 0,5 s wachttijd en e.repeat).
@@ -36,8 +35,8 @@
 - lib/guard.js (21 dec) ook gebruiken in LAST REEL, SKYLINE, FREEZE, PASS IT en SQUISH JAR (daar nu niet of anders bewaakt).
 - Foutentest animaties (21 dec los in de scratchpad: kopie met willekeurig geforceerde fouten in guard.js en tween, rAF via setTimeout) als vast script in .routine zetten.
 - check.sh: foutentest met geforceerde animatiefouten voor alle 8 games met guard.js (goose, sneak, sonar3d, wobble, freeze, skyline, passit, lastreel).
-- Toetsentest: ½/2× houden centen in alle games (PEEK! 23 dec gelijkgetrokken).
 - SONAR 360px: in de kopbalk valt een knop (naast HOW) half onder "Caught Games" (24 dec screenshot sonar-play360).
 - Tik-op-tegel direct na rondeeinde (24 dec SONAR gefixt) ook nalopen in SONAR 3D en SNEAK.
 - 360px: vaste Caught Games-terugknop mag in geen enkele game kopknoppen bedekken (SONAR 25 dec gefixt).
 - check.sh: optie om één game te testen (volledige run duurt ~25 min).
+- LAST REEL en SQUISH JAR: saldo na inzet/winst ook overal in centen houden (winst al afgerond, 26 dec nagelopen alleen op win).

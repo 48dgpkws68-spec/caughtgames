@@ -215,7 +215,7 @@ function cash(auto){
 }
 function finishWin(max){
   phase='end'; endAt=performance.now(); W.ring(null); winOpen=null;
-  const win=stake*mult; bal+=win;
+  const win=Math.round(stake*mult*100)/100; bal+=win;
   W.cash(max); (max?sMax:sCash)();
   banner(max?'MAX WIN!':'ESCAPED!','×'+fx(mult)+' · won '+fmt(win),'good'); big(null,max?'MAX WIN':'CASHED OUT','won');
   $('state').textContent=max?'MAX WIN':'CASHED OUT AT ×'+fx(mult); $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won');

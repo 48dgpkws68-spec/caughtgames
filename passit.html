@@ -254,7 +254,7 @@ function leave(){
 function cash(fromTick){
   if(fromTick!==true) tick(performance.now());   // bring the round up to this exact moment first
   if(!canCash()) return false;
-  const m=seats[0]; m.state='out'; m.out=mult; const win=stake*mult; bal+=win;
+  const m=seats[0]; m.state='out'; m.out=mult; const win=Math.round(stake*mult*100)/100; bal+=win;
   W.cashed(0,mult); W.tag(0,'×'+fx(mult),'safe'); sCash();
   $('state').textContent='SAFE AT ×'+fx(mult); $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won'); say('Cashed out at '+fx(mult)+' times. Won '+fmt(win));
   $('youhave').classList.remove('on'); $('bigm').classList.remove('mine');
@@ -296,7 +296,7 @@ async function toEnd(kind,el){
   if(kind==='max'){
     mult=E.MAX_WIN;
     seats.forEach((p,i)=>{ if(p.state==='in'){ p.state='max'; p.out=E.MAX_WIN; W.tag(i,'×10,000','safe') } });
-    if(youAt&&youAt.state==='max'){ const win=stake*E.MAX_WIN; bal+=win; banner('FUSE OUT!','max win ×10,000 · won '+fmt(win),'good'); $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won') }
+    if(youAt&&youAt.state==='max'){ const win=Math.round(stake*E.MAX_WIN*100)/100; bal+=win; banner('FUSE OUT!','max win ×10,000 · won '+fmt(win),'good'); $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won') }
     else banner('FUSE OUT!','everyone still in wins ×10,000','good');
     sMax(); $('bigm').className='bigm maxw'; $('bigT').textContent='10,000×'; $('bigS').textContent='MAX WIN';
     $('state').textContent='THE FUSE BURNT OUT';

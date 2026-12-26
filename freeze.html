@@ -188,7 +188,7 @@ function join(){
 function freezeMe(at){
   if(!me||me.state!=='run'||phase!=='run'||(!at&&mult>=crash&&crash<E.MAX_WIN)) return; // a click between the round start and the first frame never freezes at a 1.00x crash
   if(at) mult=at; // auto freeze pays exactly its target (callers check target <= crash), also when a frame or a hidden tab jumped past it
-  me.state='out'; me.out=mult; const win=stake*mult; bal+=win; W.freeze('me',mult); sFreeze(); sWin();
+  me.state='out'; me.out=mult; const win=Math.round(stake*mult*100)/100; bal+=win; W.freeze('me',mult); sFreeze(); sWin();
   $('state').textContent='FROZEN SAFE AT ×'+fx(mult); $('win').innerHTML='won <b>'+fmt(win)+'</b>'; multUI('won'); say('Frozen at '+fx(mult)+' times. Won '+fmt(win));
   playersUI(); ui();
 }
