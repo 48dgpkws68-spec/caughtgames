@@ -114,6 +114,7 @@
 import { createFair } from './lib/fair.js';
 import { createSfx } from './lib/sfx.js';
 const $=id=>document.getElementById(id), E=window.FreezeEngine;
+const setH=(el,h)=>{ if(el.innerHTML!==h) el.innerHTML=h }, setT=(el,t)=>{ if(el.textContent!==t) el.textContent=t }; // only touch the DOM when the text really changes (ui runs every frame)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fx=m=>m>=1000?fmt(m,0):fmt(m);
@@ -163,7 +164,7 @@ function ui(){
   else if(phase==='run'&&me&&me.state==='run'){ txt='FREEZE!'; sub='lock in '+fmt(stake*mult); cls='freeze' }
   else if(phase==='run'){ txt=joined?'NEXT ROUND':'WATCHING'; sub=me&&me.state==='out'?'you froze at ×'+fx(me.out):'join the next round'; dis=!!(me&&me.state!=='run'); if(!joined&&!me){ txt='JOIN NEXT'; sub='stake '+fmt(readStake(true)); dis=false } }
   else { txt='NEXT ROUND'; sub='starting soon'; dis=true }
-  a.className=cls; a.disabled=dis; a.innerHTML=txt+'<small>'+sub+'</small>'; m.className=cls; m.disabled=dis; m.textContent=txt==='FREEZE!'?'FREEZE '+fmt(stake*mult):txt;
+  a.className=cls; a.disabled=dis; setH(a,txt+'<small>'+sub+'</small>'); m.className=cls; m.disabled=dis; setT(m,txt==='FREEZE!'?'FREEZE '+fmt(stake*mult):txt);
   document.body.classList.toggle('running',!!(phase==='run'&&me&&me.state==='run')||(phase==='bet'&&joined));
   $('bet').disabled=$('half').disabled=$('dbl').disabled=joined&&phase!=='end';
 }
@@ -238,7 +239,7 @@ function loop(now){
     if(me&&me.state==='run'&&crash>=E.MAX_WIN&&mult>=E.MAX_WIN) freezeMe(E.MAX_WIN); // max win always pays
     if(mult>=crash){ toCrash() }
     else {
-      W.setMult(mult); $('bigT').textContent=fx(mult)+'×'; multUI(''); if(me&&me.state==='run'){ $('win').innerHTML='freeze now for <b>'+fmt(stake*mult)+'</b>'; ui() }
+      W.setMult(mult); $('bigT').textContent=fx(mult)+'×'; multUI(''); if(me&&me.state==='run'){ setH($('win'),'freeze now for <b>'+fmt(stake*mult)+'</b>'); ui() }
       let changed=false; for(const p of players) if(!p.you&&p.state==='run'&&mult>=p.target){ p.state='out'; p.out=mult; W.freeze(p.id,mult); changed=true }
       if(changed){ playersUI(); sFreeze() }
       if(now>peekAt){ const lv=.35+Math.random()*.45; W.peek(lv); sPeek(); peekAt=now+rnd(2500,6000) }

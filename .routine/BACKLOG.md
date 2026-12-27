@@ -27,7 +27,6 @@
 - SKYLINE inzetveld: max 500 met centen (bv. 499.99) op 360px nalopen op afkappen.
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
 - WOBBLE: meedraaien bij pijltjesselectie na slepen (15 dec) met een screenshot controleren.
-- SKYLINE/FREEZE/PASS IT: knoptekst alleen herschrijven als hij verandert (PASS IT doet dat al), scheelt werk per frame.
 - Echte muis- en toetsinvoer via CDP (python, alleen stdlib, 16 dec in de scratchpad) als vast testscript in .routine zetten; daarmee kunnen de open e2e-punten (auto-veld, SONAR replay, PEEK! bet) afgewerkt worden.
 - Codecheck lastreel grondig (aan de beurt na skyline, 16 dec).
 - play360-shots (19 dec) per nacht ook bekijken; SONAR en PEEK! hebben er geen als ze geen <slug>-how sleutel gebruiken, nalopen.
@@ -40,3 +39,4 @@
 - 360px: vaste Caught Games-terugknop mag in geen enkele game kopknoppen bedekken (SONAR 25 dec gefixt).
 - check.sh: optie om één game te testen (volledige run duurt ~25 min).
 - LAST REEL en SQUISH JAR: saldo na inzet/winst ook overal in centen houden (winst al afgerond, 26 dec nagelopen alleen op win).
+- ½/2× bij saldo onder 1: ½ zet 1 boven saldo (onschuldig, start vult saldo aan); eventueel gelijktrekken.

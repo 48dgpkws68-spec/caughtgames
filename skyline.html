@@ -141,6 +141,7 @@ body.idle #mbar{transform:none!important}
 import { createFair } from './lib/fair.js';
 import { createSfx } from './lib/sfx.js';
 const $=id=>document.getElementById(id), E=window.SkylineEngine;
+const setH=(el,h)=>{ if(el.innerHTML!==h) el.innerHTML=h }, setT=(el,t)=>{ if(el.textContent!==t) el.textContent=t }; // only touch the DOM when the text really changes (ui runs every frame)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fx=m=>m>=1000?fmt(m,0):fmt(m);
@@ -178,8 +179,8 @@ function ui(){
   bal=Math.round(bal*100)/100; $('bal').textContent=fmt(bal); // hele centen, saldo-afronding (geen RTP-effect)
   const run=phase==='run', canCash=run&&seg&&E.canAct(seg,mult);
   const c=$('cash'), mc=$('mbCash');
-  if(phase==='idle'||phase==='end'||phase==='fade'){ const s=readStake(true); c.className='go'; c.disabled=phase==='end'&&performance.now()-endAt<900; c.innerHTML='RUN<small>stake '+fmt(s)+'</small>'; mc.className='go'; mc.disabled=c.disabled; mc.textContent='RUN '+fmt(s,s%1?2:0) }
-  else { c.className=''; c.disabled=!canCash; c.innerHTML='CASH OUT<small>'+(canCash?fmt(stake*mult):phase==='jump'?'in the air…':'from ×1.01')+'</small>'; mc.className=''; mc.disabled=!canCash; mc.textContent=canCash?'CASH '+fmt(stake*mult):'CASH' }
+  if(phase==='idle'||phase==='end'||phase==='fade'){ const s=readStake(true); c.className='go'; c.disabled=phase==='end'&&performance.now()-endAt<900; setH(c,'RUN<small>stake '+fmt(s)+'</small>'); mc.className='go'; mc.disabled=c.disabled; setT(mc,'RUN '+fmt(s,s%1?2:0)) }
+  else { c.className=''; c.disabled=!canCash; setH(c,'CASH OUT<small>'+(canCash?fmt(stake*mult):phase==='jump'?'in the air…':'from ×1.01')+'</small>'); mc.className=''; mc.disabled=!canCash; setT(mc,canCash?'CASH '+fmt(stake*mult):'CASH') }
   const open=run&&winOpen&&E.canAct(seg,mult), o=open?E.jumpOdds(mult):null;
   const j=$('jump'); j.disabled=!open; j.classList.toggle('open',!!open); $('mbJump').disabled=!open;
   j.style.setProperty('--k',open?(1-winOpen.k).toFixed(3):1);
@@ -298,7 +299,7 @@ function loop(now){
         if(winOpen){ gapsPassed++; logRow('Gap '+gapsPassed+' · plank at ×'+fx(mult),'SAFE','pl'); big(null,'RUN!','') }
         winOpen=null; W.ring(null);
       }
-      if(E.canAct(seg,m)) $('win').innerHTML='cash out now for <b>'+fmt(stake*m)+'</b>';
+      if(E.canAct(seg,m)) setH($('win'),'cash out now for <b>'+fmt(stake*m)+'</b>');
       if(m>=E.MAX_WIN) finishWin(true);
       ui();
     }

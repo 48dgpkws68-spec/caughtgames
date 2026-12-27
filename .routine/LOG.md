@@ -493,3 +493,10 @@
 - Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: saldo-centen in LAST REEL/SQUISH nalopen; ½/2× met bal<1 (½ geeft 1 boven saldo); codecheck goose.
 - Voor Nick: niets
+
+## 2026-12-27
+- Gevonden: rooktest basislijn 91 ok, 0 fouten; play360-shots GOOSE 63 en SKYLINE netjes. Codecheck GOOSE 63 (worp, val, ei, finish, cash-out, toetsen, ½/2×): geen bugs. ½ bij saldo onder 1 is onschuldig (start vult aan).
+- Gedaan: SKYLINE en FREEZE schrijven knop- en wintekst alleen nog als die echt verandert (setH/setT), zodat ui() per frame de DOM niet steeds opnieuw opbouwt (backlogpunt).
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: zelfde setH in PASS IT-wintekst; codecheck freeze.
+- Voor Nick: niets
