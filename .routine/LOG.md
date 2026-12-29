@@ -500,3 +500,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: zelfde setH in PASS IT-wintekst; codecheck freeze.
 - Voor Nick: niets
+
+## 2026-12-29
+- Gevonden: rooktest drie keer: telkens 1 game met "Failed to fetch dynamically imported module" (SKYLINE, daarna SNEAK), wisselend per run; jsDelivr (three.js) reageerde traag (tot 1,7 s). Niets in die games gewijzigd. Codecheck PASS IT: frame-loop schreef wintekst (innerHTML) en vier statusteksten elk frame opnieuw.
+- Gedaan: PASS IT setH/setT zoals SKYLINE/FREEZE: win, bigT, bigS en yhS alleen nog schrijven als de tekst verandert (backlogidee 27 dec). PASS IT in alle runs ok, play360 bekeken.
+- Geen RTP-wijziging. Eindrun rooktest: 83 ok, 3 FOUT alleen SNEAK (CDN-laadfout, niet door deze wijziging).
+- Idee voor later: three.js lokaal of retry in check.sh; codecheck freeze.
+- Voor Nick: niets

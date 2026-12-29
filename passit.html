@@ -180,6 +180,7 @@ let lastEl=0, holdEnd=false, hs=-1, lastHs=-2, holdIdx=-1, fizzAcc=0, wantJoin=f
 const me=()=>joined?seats[0]:null;
 const uOf=msg=>F.u(msg);
 const say=s=>{ $('sr').textContent=s };
+const setH=(el,h)=>{ if(el.innerHTML!==h) el.innerHTML=h }, setT=(el,t)=>{ if(el.textContent!==t) el.textContent=t }; // only touch the DOM when the text really changes (frame loop)
 function readStake(live){ let v=parseFloat($('bet').value); if(!isFinite(v)||v<1) v=1; v=Math.min(v,Math.max(1,bal),500); v=Math.round(v*100)/100; if(v>bal){ v=Math.max(1,Math.floor(bal*100)/100); while(v>bal&&v>1) v=Math.round((v-.01)*100)/100 } if(!live||document.activeElement!==$('bet')) $('bet').value=v; return v } // never round the stake up past the balance; live (button label): leave the field alone while it is being typed in, or clearing it to type 25 gave 125
 $('half').onclick=()=>{ $('bet').value=Math.max(1,Math.round(readStake()/2*100)/100); ui(true) };
 $('dbl').onclick=()=>{ $('bet').value=Math.min(bal,500,readStake()*2); readStake(); ui(true) };
@@ -338,9 +339,9 @@ function tick(now){
   const mine=joined&&seats[0].state==='in';
   const yh=$('youhave'), cc=canCash();
   yh.classList.toggle('on',cc); $('bigm').classList.toggle('mine',hs===0&&mine);
-  if(cc){ const r=route[hi], left=Math.max(0,(r.t1-el)/(r.t1-r.t0)); const pct=(left*100).toFixed(1)+'%'; yh.style.setProperty('--left',pct); $('act').style.setProperty('--left',pct); $('yhS').textContent='CASH OUT ×'+fx(mult)+' · '+fmt(stake*mult) }
+  if(cc){ const r=route[hi], left=Math.max(0,(r.t1-el)/(r.t1-r.t0)); const pct=(left*100).toFixed(1)+'%'; yh.style.setProperty('--left',pct); $('act').style.setProperty('--left',pct); setT($('yhS'),'CASH OUT ×'+fx(mult)+' · '+fmt(stake*mult)) }
   $('incoming').classList.toggle('on',mine&&hs<0&&W.next===0);
-  $('bigS').textContent=hs===0&&mine?'YOU HAVE IT!':hs===0&&joined?'YOU PASS IT ON':hs>=0?nameOf(hs).toUpperCase()+' HAS IT':'IN THE AIR';
+  setT($('bigS'),hs===0&&mine?'YOU HAVE IT!':hs===0&&joined?'YOU PASS IT ON':hs>=0?nameOf(hs).toUpperCase()+' HAS IT':'IN THE AIR');
 }
 // auto target counts once it is confirmed (Enter, Tab, click elsewhere), never while it is still being typed: typing 25 at 3x used to cash out on the 2
 var autoV=parseFloat($('autoX').value)||0; $('autoX').addEventListener('change',()=>{ let a=parseFloat($('autoX').value); a=a>=1.01?Math.min(10000,Math.round(a*100)/100):0; $('autoX').value=a; autoV=a; });
@@ -377,8 +378,8 @@ function loop(now){
   } else if(phase==='run'){
     tick(now);
     if(phase==='run'){
-      $('bigT').textContent=fx(mult)+'×'; if(!(joined&&seats[0].state!=='in')) multUI('');
-      if(joined&&seats[0].state==='in') $('win').innerHTML=hs===0?'cash now for <b>'+fmt(stake*mult)+'</b>':'worth <b>'+fmt(stake*mult)+'</b> if you get it';
+      setT($('bigT'),fx(mult)+'×'); if(!(joined&&seats[0].state!=='in')) multUI('');
+      if(joined&&seats[0].state==='in') setH($('win'),hs===0?'cash now for <b>'+fmt(stake*mult)+'</b>':'worth <b>'+fmt(stake*mult)+'</b> if you get it');
       fizzAcc+=dt; if(fizzAcc>Math.max(45,130-Math.log(mult)*25)){ fizzAcc=0; sFizz() }
       playersUI(); ui();
     }
