@@ -507,3 +507,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 83 ok, 3 FOUT alleen SNEAK (CDN-laadfout, niet door deze wijziging).
 - Idee voor later: three.js lokaal of retry in check.sh; codecheck freeze.
 - Voor Nick: niets
+
+## 2026-12-29 (nacht)
+- Gevonden: rooktest basislijn zonder fouten; play360 FREEZE netjes. Codecheck FREEZE (join/leave, freeze, auto, max win, owl-crash, bots na tabsprong): geen bugs.
+- Gedaan: check.sh probeert een screenshot opnieuw (max 3x) als de log "Failed to fetch dynamically imported module" toont (jsDelivr-hapering van gisteren gaf valse FOUT-en); blijft de fout, dan telt hij nog steeds.
+- Geen RTP-wijziging, geen sitewijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: three.js lokaal hosten (sneller en geen CDN-afhankelijkheid); codecheck wobble.
+- Voor Nick: niets

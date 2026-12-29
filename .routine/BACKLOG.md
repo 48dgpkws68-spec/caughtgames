@@ -41,3 +41,4 @@
 - LAST REEL en SQUISH JAR: saldo na inzet/winst ook overal in centen houden (winst al afgerond, 26 dec nagelopen alleen op win).
 - ½/2× bij saldo onder 1: ½ zet 1 boven saldo (onschuldig, start vult saldo aan); eventueel gelijktrekken.
 - check.sh: three.js via jsDelivr laadt 's nachts soms te traag (29 dec: wisselend SKYLINE/SNEAK 'Failed to fetch dynamically imported module'); overweeg three lokaal mee te leveren of een retry in check.sh.
+- three.js lokaal hosten in plaats van jsDelivr (minder laadtijd, geen CDN-afhankelijkheid).

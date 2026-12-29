@@ -35,7 +35,8 @@ for p in index battles peek sonar sneak goose freeze wobble skyline passit lastr
       # waakhond: headless Chrome blijft soms hangen (WebGL in iframes); na 90s afschieten en opnieuw (max 3x)
       for i in {1..90}; do kill -0 $CPID 2>/dev/null || break; sleep 1; done
       if kill -0 $CPID 2>/dev/null; then pkill -P $CPID 2>/dev/null; kill $CPID 2>/dev/null; sleep 1; fi
-      [ -s "$OUT/$p-$tag.png" ] && break
+      # CDN-hapering (jsDelivr three.js, 29 dec) geeft "Failed to fetch dynamically imported module": opnieuw proberen; blijft hij, dan telt hij als fout
+      [ -s "$OUT/$p-$tag.png" ] && ! grep -q "Failed to fetch dynamically imported module" "$OUT/$p-$tag.log" && break
     done
     [ -s "$OUT/$p-$tag.png" ] || { echo "FOUT $p ($tag): geen screenshot (Chrome hing of crashte)"; FAIL=1; continue; }
     errs=$(grep -E "CONSOLE.*(Error|Uncaught)|Failed to load" "$OUT/$p-$tag.log" | grep -v favicon)
