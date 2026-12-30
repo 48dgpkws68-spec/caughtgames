@@ -6,7 +6,6 @@
 - Toetsentest in check.sh: klik direct na rondestart bij crash 1.00× mag niet uitbetalen (FREEZE en PEEK! zijn gefixt; harness zoals 17 nov in LOG: rAF via setTimeout, zonder WebGL).
 - Reduced motion: andere games met een eenmalig getekende canvas-achtergrond nalopen op dezelfde lege achtergrond als SONAR had (resize wist het canvas).
 - check.sh: tabwissel-test (verbergen/tonen 5x, daarna nog 1 renderloop per frame) voor SNEAK en een speelgoedgame; 13 nov alleen los gemeten op de nieuwe SNEAK.
-- Renderloop in passit/skyline/freeze/sonar (eigen loops in de html) nalopen op dezelfde verdubbeling bij tabwissel.
 - check.sh: mobiele how-to-screenshot van GOOSE 63 op 360px toont een lege startknop; dat is een artefact van virtuele tijd (DOM en echte-tijd-screenshot tonen LET'S GO). Eventueel 360px-screenshots in echte tijd nemen.
 - check.sh: auto-cash-test SKYLINE/PASS IT (rAF via setTimeout met af en toe 6 s gat, auto 1.5: elke winst exact 1.50 of de vangwaarde). Harness stond 18 nov in de scratchpad; virtuele tijd gaf grillig weinig rondes, dus echte tijd of meer budget nodig.
 - WOBBLE: verifier op index voor een gespeelde toren (zoals SONAR), nu staat de formule alleen in het FAIR-paneel.
@@ -42,3 +41,4 @@
 - ½/2× bij saldo onder 1: ½ zet 1 boven saldo (onschuldig, start vult saldo aan); eventueel gelijktrekken.
 - check.sh: three.js via jsDelivr laadt 's nachts soms te traag (29 dec: wisselend SKYLINE/SNEAK 'Failed to fetch dynamically imported module'); overweeg three lokaal mee te leveren of een retry in check.sh.
 - three.js lokaal hosten in plaats van jsDelivr (minder laadtijd, geen CDN-afhankelijkheid).
+- WOBBLE: tik op een blok tijdens newTower (busy) wordt stil genegeerd; eventueel kort zichtbaar maken dat de nieuwe toren nog opbouwt.

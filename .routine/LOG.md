@@ -514,3 +514,10 @@
 - Geen RTP-wijziging, geen sitewijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: three.js lokaal hosten (sneller en geen CDN-afhankelijkheid); codecheck wobble.
 - Voor Nick: niets
+
+## 2026-12-30
+- Gevonden: rooktest basislijn 91 ok, 0 fouten; play360 WOBBLE en PASS IT netjes. Codecheck WOBBLE (pull, val, cash-out, auto-cash bij max/geen blokken, toetsen, ½/2×, testhook): geen bugs. Backlogpunt renderloops PASS IT/SKYLINE/FREEZE/SONAR nagelopen: elk één rAF-keten die maar één keer start, geen verdubbeling bij tabwissel (punt geschrapt).
+- Gedaan: PASS IT schrijft de statustekst "YOU ARE IN / NEXT ROUND" in de inzetfase alleen nog als die verandert (setT), het laatste DOM-schrijfwerk per frame in die loop.
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: three.js lokaal hosten; codecheck lastreel.
+- Voor Nick: niets

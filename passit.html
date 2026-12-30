@@ -373,7 +373,7 @@ function loop(now){
   if(phase==='bet'){
     const left=Math.max(0,BET_MS-(now-phaseT)), s=Math.ceil(left/1000);
     if($('bigT').textContent!==String(s)){ $('bigT').textContent=s; if(s<=3&&s>0) sTick() }
-    $('bigS').textContent=joined?'YOU ARE IN':'NEXT ROUND';
+    setT($('bigS'),joined?'YOU ARE IN':'NEXT ROUND');
     if(left<=0) toRun();
   } else if(phase==='run'){
     tick(now);
