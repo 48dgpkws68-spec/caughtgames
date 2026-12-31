@@ -521,3 +521,10 @@
 - Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: three.js lokaal hosten; codecheck lastreel.
 - Voor Nick: niets
+
+## 2026-12-31
+- Gevonden: rooktest basislijn zonder fouten; play360 LAST REEL netjes. Codecheck LAST REEL (spin, offer/double, countdown, free spins, cap, toetsen): geen functionele bugs, wel ronde-winst (baseWin+dblWin) en bonustotaal (win+bw) zonder afronding op centen (idee 26 dec).
+- Gedaan: LAST REEL rondt die twee totalen af op centen (r2), zodat chip, lastWin en saldo exact gelijk lopen, zoals in de andere games.
+- Geen RTP-wijziging (alleen float-afronding van al afgeronde bedragen). Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: codecheck squish; double-countdown pauzeren bij verborgen tabblad; three.js lokaal hosten.
+- Voor Nick: niets

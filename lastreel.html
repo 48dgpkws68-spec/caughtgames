@@ -339,7 +339,7 @@ async function spin(){
   cur.landed=5; sStop(4); if(hasTicket(4,stops[4])) sTicket(); $('poss').className=''; W.glow5(0); W.candidates([]);
   const ev=E.evaluate(E.grid(stops));
   let baseWin=r2(stake*Math.min(ev.total,E.MAX_WIN)), dblWin=doubled?r2(stake*r5.k*ev.w5):0;
-  const win=baseWin+dblWin, m=win/stake;
+  const win=r2(baseWin+dblWin), m=win/stake;
   bal=r2(bal+win); lastWin=win;
   cur.ev=ev; cur.baseWin=baseWin; cur.dblWin=dblWin; cur.doubled=doubled;
   phase=ev.trigger?'bonus':'idle'; ui(); display(); r5UI(null);
@@ -347,7 +347,7 @@ async function spin(){
   setMult(fx(m)+'×',win>0?'won':''); $('win').innerHTML=win>0?'won <b>'+fmt(win)+'</b>'+(doubled?' · double <b>'+fmt(dblWin)+'</b>':''):(doubled?'paid '+fmt(stake*2)+' · reel 5 missed':'no line this time');
   if(ev.trigger){
     const bw=await runBonus(ev,baseWin);
-    const total=win+bw; lastWin=total; chip(total/stake,doubled,true);
+    const total=r2(win+bw); lastWin=total; chip(total/stake,doubled,true);
     end(ev,r5,baseWin,dblWin,bw);
     phase='idle'; ui(); display(); $('state').textContent='BONUS COMPLETE'; setMult(fx(total/stake)+'×','won'); $('win').innerHTML='won <b>'+fmt(total)+'</b> · free spins <b>'+fmt(bw)+'</b>';
     return;

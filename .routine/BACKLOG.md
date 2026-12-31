@@ -27,7 +27,6 @@
 - PEEK!/Vault: eigen bet in de inzetfase (11 dec) end-to-end testen (klik BET, lijst toont YOU met …, annuleren haalt hem weg).
 - WOBBLE: meedraaien bij pijltjesselectie na slepen (15 dec) met een screenshot controleren.
 - Echte muis- en toetsinvoer via CDP (python, alleen stdlib, 16 dec in de scratchpad) als vast testscript in .routine zetten; daarmee kunnen de open e2e-punten (auto-veld, SONAR replay, PEEK! bet) afgewerkt worden.
-- Codecheck lastreel grondig (aan de beurt na skyline, 16 dec).
 - play360-shots (19 dec) per nacht ook bekijken; SONAR en PEEK! hebben er geen als ze geen <slug>-how sleutel gebruiken, nalopen.
 - Inzetveld 360px met 499.99/1000 meten (19 dec iframe-meting via --dump-dom gaf geen uitvoer; via frame.html-param proberen).
 - lib/guard.js (21 dec) ook gebruiken in LAST REEL, SKYLINE, FREEZE, PASS IT en SQUISH JAR (daar nu niet of anders bewaakt).
@@ -42,3 +41,5 @@
 - check.sh: three.js via jsDelivr laadt 's nachts soms te traag (29 dec: wisselend SKYLINE/SNEAK 'Failed to fetch dynamically imported module'); overweeg three lokaal mee te leveren of een retry in check.sh.
 - three.js lokaal hosten in plaats van jsDelivr (minder laadtijd, geen CDN-afhankelijkheid).
 - WOBBLE: tik op een blok tijdens newTower (busy) wordt stil genegeerd; eventueel kort zichtbaar maken dat de nieuwe toren nog opbouwt.
+- Codecheck squish (volgende in de rij).
+- LAST REEL: dubbel-countdown (10 s) pauzeren bij verborgen tabblad, nu landt reel 5 vanzelf.
