@@ -528,3 +528,10 @@
 - Geen RTP-wijziging (alleen float-afronding van al afgeronde bedragen). Eindrun rooktest: 91 ok, 0 fouten.
 - Idee voor later: codecheck squish; double-countdown pauzeren bij verborgen tabblad; three.js lokaal hosten.
 - Voor Nick: niets
+
+## 2027-01-01
+- Gevonden: rooktest basislijn zonder fouten; play360 SQUISH JAR netjes. Codecheck SQUISH JAR (spin, rush, retrigger, cap, saldo-centen, fallback zonder WebGL): saldo loopt goed op centen. Wel: na de max-win-cap toonden merge-pops nog "+bedrag" terwijl die merges niets meer uitbetalen. Tweede run: 90 ok, 1 FOUT squish (mob) "Failed to fetch dynamically imported module" (jsDelivr-hapering, desk/mob360/play360 met dezelfde code ok).
+- Gedaan: SQUISH JAR pop toont alleen nog het deel dat echt binnen de cap valt; voorbij de cap geen pop meer (geen belofte die niet betaald wordt).
+- Geen RTP-wijziging (alleen weergave).
+- Idee voor later: three.js lokaal hosten (CDN-flakes blijven terugkomen); double-countdown LAST REEL pauzeren bij verborgen tabblad; codecheck sonar3d.
+- Voor Nick: niets

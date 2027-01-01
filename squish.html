@@ -343,9 +343,9 @@ const hooks={
     sPop(m.tier); lit(m.tier);
     if(m.pay>0){
       if(phase==='rush') rushWin+=m.pay;
-      run=Math.min(E.MAX_WIN,Math.round((run+m.pay)*1e6)/1e6); multUI(''); $('win').innerHTML='so far <b>'+fmt(cur.stake*run)+'</b>';
+      const was=run; run=Math.min(E.MAX_WIN,Math.round((run+m.pay)*1e6)/1e6); const got=run-was; multUI(''); $('win').innerHTML='so far <b>'+fmt(cur.stake*run)+'</b>';
       if(phase==='rush') hud();
-      pop('+'+fmt(cur.stake*m.pay),scr,m.tier>=GOLD?'huge':m.pay>=5?'big':'');
+      if(got>0) pop('+'+fmt(cur.stake*got),scr,m.tier>=GOLD?'huge':m.pay>=5?'big':''); // past the max win cap a merge pays nothing more, so no pop that promises it
     }
     if(m.chain>1&&scr&&m.pay>0) pop('CHAIN ×'+m.chain,{x:scr.x,y:scr.y-34},'chain');
     if(m.tier===GOLD){ sGold(); pop('GOLDEN BLOB!',centre(),'huge') }
