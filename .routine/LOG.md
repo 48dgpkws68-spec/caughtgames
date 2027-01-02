@@ -535,3 +535,10 @@
 - Geen RTP-wijziging (alleen weergave).
 - Idee voor later: three.js lokaal hosten (CDN-flakes blijven terugkomen); double-countdown LAST REEL pauzeren bij verborgen tabblad; codecheck sonar3d.
 - Voor Nick: niets
+
+## 2027-01-02
+- Gevonden: rooktest basislijn zonder fouten; play360 SONAR 3D netjes. Codecheck SONAR 3D: de NEW DIVE-knop (klik na cash-out of mijn) had geen wachttijd, dus een dubbelklik op CASH OUT veegde het resultaat direct weg (tegelklik had al 1,2 s, SONAR 2D 0,5 s sinds 27 nov).
+- Gedaan: SONAR 3D NEW DIVE-knop negeert klikken binnen 0,5 s na het einde, gelijk aan SONAR (Enter/Space lopen via dezelfde knop).
+- Geen RTP-wijziging. Eindrun rooktest: 91 ok, 0 fouten.
+- Idee voor later: three.js lokaal hosten; codecheck index; double-countdown LAST REEL pauzeren bij verborgen tabblad.
+- Voor Nick: niets
